@@ -28,7 +28,10 @@ assert len(FACES) == 2 * len(SHEETS)
 
 head = P01[:P01.index('</head>')].replace('<title>シャハラザードの夜 第2号 1面</title>', '<title>シャハラザードの夜 第2号</title>')
 N = len(SHEETS)
-css = ['.zoomer{width:1048px}', '.zoomer.is-spread{width:2080px}',
+css = ['.zoomer{width:1048px;padding:8px}', 'html[data-single] .zoomer{padding-bottom:84px}', '.zoomer.is-spread{width:2080px}',
+       # 面の全体が画面に収まっているあいだは送らない。画面の幅が狭いときは帯の案内の一行を出さず、画面が低いときは帯を小さくする（創刊号の post10_fit.py と同じ）。
+       'html.is-fit{overflow:hidden}', '@media (max-width:560px){.bar{justify-content:center}.bar>span:first-child{display:none}}',
+       '@media (max-width:360px){.bar{font-size:12px;padding:6px 8px}.nav{gap:6px}.turn{padding:.55em .8em}}', '@media (max-height:560px){.bar{font-size:11px;padding:4px 8px}.turn{padding:.35em .8em}}',
        '.stage.is-3d.is-spread .sheets{width:2064px}', '.stage.is-3d.is-spread .sheet{width:1032px}',
        '.face.tface{margin:0;box-shadow:0 10px 30px rgba(0,0,0,.5)}', '.face.hid{visibility:hidden}',
        '.shiro{position:absolute;left:0;right:0;top:46%;text-align:center;font-family:var(--go);font-weight:700;font-size:12px;color:var(--ink-soft);opacity:.7}',
@@ -53,7 +56,7 @@ css = ['.zoomer{width:1048px}', '.zoomer.is-spread{width:2080px}',
        '.cbox{margin:0 0 1.4em}', '.cbox h3{font-family:var(--go)!important;font-size:1.15rem!important;margin:.2em 0 .5em!important}', '.cbox img{display:block;width:100%;height:auto;box-shadow:0 4px 14px rgba(0,0,0,.35)}',
        '.cbox .cbtn{display:flex;gap:10px;margin-top:.7em;flex-wrap:wrap}', '.cbox button{font:inherit;font-family:var(--go);font-weight:900;font-size:.9rem;background:var(--ink);color:var(--paper);border:0;padding:.55em 1em;cursor:pointer}',
        '.cbox button.sub{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}',
-       '@media (max-width:560px){.bar{flex-wrap:wrap;justify-content:center;gap:4px 10px}.bar>span:first-child{flex:1 0 100%;text-align:center;font-size:11px}}' if FLYERS else '',
+       '',
        '.reader-paper .obj.adfull{margin:0!important}', '.reader-paper .adfull .waku{position:static!important;width:auto!important;height:auto!important}',
        '.reader-paper .adfull .waku img{width:100%!important}', '.reader-paper .adfull svg{display:none}']
 for i, s in enumerate(SHEETS):
@@ -95,7 +98,8 @@ def rep(a, b):
 rep("['sheetA','sheetB','sheetC','sheetD']", '[' + ','.join("'sheet%s'" % s for s in SHEETS) + ']')
 rep("[1,2,3,4,5,6,7,8].map(", '[' + ','.join(str(k + 1) for k in range(len(FACES))) + '].map(')
 rep("var LAST=faces.length-1;", "var LAST=faces.length-1;\n  var LABELS=[" + ','.join("'%s'" % l for _, l in FACES) + "];")
-rep("scale=Math.min(1, w/(spread?2576:1296));", "scale=Math.min(1, w/(spread?2080:1048));")
+rep("w/1296", "w/1048")
+rep("w/2576", "w/2080")
 rep("t===0?'-640px':(t===all?'640px':'0px')", "t===0?'-516px':(t===all?'516px':'0px')")
 rep("pageNo.textContent=(t===0?'1':(t===all?String(faces.length):(2*t)+'・'+(2*t+1)))+'面 / '+faces.length;", "pageNo.textContent=(t===0?LABELS[0]:(t===all?LABELS[LAST]:LABELS[2*t-1]+'・'+LABELS[2*t]));")
 rep("pageNo.textContent=(page+1)+'面 / '+faces.length;", "pageNo.textContent=LABELS[page];")

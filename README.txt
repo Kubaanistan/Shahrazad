@@ -8,7 +8,7 @@ paper フォルダには、創刊号の紙面のもとになる index.html と�
 
 paper2 フォルダには、第2号の紙面が一面ずつ入っています。p01.html から p10.html が1面から10面、p11.html と p12.html が色刷りの広告の表と裏です。各ファイルの window.PAGE_DEF に、その面に置く記事・見出し・写真・広告の文章と位置が書いてあります。baked フォルダは、配置を済ませたあとの各面の中身です。
 
-scripts フォルダには、紙面とページを組み立てるプログラムが入っています。layout_engine.js は、第2号から使っている配置の仕組みで、面の上に置くものを一つずつ扱い、本文がほかのものを避けて段に流れるようにします。issue2_common.py と issue2_pages.py は第2号の各面を作り、build_issue2_site.py はそれを dai2gou.html にまとめ、build_chirashi.py は折込チラシの表と裏を描きます。build8.py、post8.py、post9_spread.py、pages_v3.py は創刊号を作るもので、rebuild.sh から呼びます。shot_ で始まるものは表示を確かめるためのプログラムで、shot_issue2_site.py には、いまの仕様より前の手順が一部残っています。
+scripts フォルダには、紙面とページを組み立てるプログラムが入っています。layout_engine.js は、第2号から使っている配置の仕組みで、面の上に置くものを一つずつ扱い、本文がほかのものを避けて段に流れるようにします。issue2_common.py と issue2_pages.py は第2号の各面を作り、build_issue2_site.py はそれを dai2gou.html にまとめ、build_chirashi.py は折込チラシの表と裏を描きます。build8.py、post8.py、post9_spread.py、post10_fit.py、pages_v3.py は創刊号を作るもので、rebuild.sh から呼びます。このうち post10_fit.py は、面の全体が画面に収まるように紙を縮める指定を足すもので、第2号も同じ指定を使います。shot_ で始まるものは表示を確かめるためのプログラムで、shot_issue2_site.py には、いまの仕様より前の手順が一部残っています。
 
 paper2/photos フォルダには、第2号の写真と風刺画、広告、折込チラシの、元の大きさの画像が入っています。site/photos にあるのは、これをページ用に小さくしたものです。
 

@@ -178,6 +178,8 @@ dl.shirase dd{margin:0 0 6px 1em}
 #issue .obi{flex:0 0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#c0c0c0;border-bottom:3px ridge #888;padding:6px 10px}
 #issue .modoru{display:inline-block;background:#c0c0c0;color:#000;text-decoration:none;font-weight:bold;border:3px outset #eee;padding:4px 12px}
 #issue .modoru:active{border-style:inset}
+/* 画面が低いときは、上の帯を小さくして紙面に高さを回す */
+@media (max-height:560px){#issue .obi{padding:2px 8px;gap:8px;font-size:.8rem;border-bottom-width:2px}#issue .modoru{padding:0 8px;border-width:2px}}
 #issue .dore{font-weight:bold}
 #issue iframe{flex:1 1 auto;width:100%;min-height:0;border:0;background:#1e2a25}
 </style>
