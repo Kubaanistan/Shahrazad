@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>シャハラザードの夜</title>
+<style>
+/* 作りの考え方：1990年代の終わりから2000年代の初めにあった、個人が手作りしたホームページの作り。
+   壁紙を敷き詰め、その上に枠つきの板を一列に並べる。配色は一つだけで、明暗の切り替えはしない。 */
+:root{
+  color-scheme:light;
+  --kabe:#0a123e; --kin:#c9a227; --ita:#ffffdd; --sumi:#111111; --aka:#cc0000; --ki:#ffee00;
+  --moji:"MS PGothic","ＭＳ Ｐゴシック",Osaka,"Hiragino Kaku Gothic ProN","Noto Sans CJK JP",sans-serif;
+  --mincho:"MS PMincho","ＭＳ Ｐ明朝","Hiragino Mincho ProN","Noto Serif CJK JP",serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--kabe) url("bg.png") repeat;color:var(--sumi);font-family:var(--moji);font-size:16px;line-height:1.7}
+a{color:#0000ee;text-decoration:underline}
+a:visited{color:#551a8b}
+a:focus-visible,button:focus-visible{outline:3px dotted var(--aka);outline-offset:2px}
+img{max-width:100%;height:auto}
+.view{display:none}
+body:not([data-view]) #gate,body[data-view="gate"] #gate,body[data-view="mokuji"] #mokuji,body[data-view="kaiin"] #kaiin,body[data-view="kiji"] #kiji{display:block}
+body[data-view="issue"] #issue{display:flex}
+.wrap{max-width:660px;margin:0 auto;padding:16px;display:flex;flex-direction:column;gap:14px}
+.ita{background:var(--ita);border:4px ridge var(--kin);padding:12px 14px}
+.kuro{background:#000;color:#fff;border:4px ridge var(--kin);padding:12px 14px;text-align:center}
+h1,h2,p{margin:0}
+h2{text-align:left;color:var(--aka);font-size:1.25rem;margin-bottom:8px}
+hr{border:0;border-top:2px groove #999;margin:10px 0}
+.kotowari{font-size:.85rem;line-height:1.6;color:#fff;background:#000;border:1px solid #666;padding:8px 10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- 最初の画面：注意書きと「入る」だけ -->
+<style>
+body:not([data-view]) #gate,body[data-view="gate"] #gate{display:flex;min-height:100%;align-items:center}
+#gate .wrap{width:100%}
+#gate .tagon span{display:inline-block}
+#gate .chui{color:var(--aka);font-size:1.6rem;font-weight:bold;letter-spacing:.4em;animation:tenmetsu 1.2s steps(1) infinite}
+#gate .tagon{color:var(--ki);font-size:1.35rem;font-weight:bold;margin:8px 0 10px}
+#gate .setsumei{font-size:.95rem;text-align:left;display:inline-block;max-width:30em}
+#gate .hairu{display:inline-block;margin:16px 0 4px;font-size:1.5rem;font-weight:bold;color:#66ccff}
+#gate .hairu:visited{color:#cc99ff}
+@keyframes tenmetsu{50%{visibility:hidden}}
+</style>
+<div class="view" id="gate">
+  <div class="wrap">
+    <div class="kuro">
+      <p class="chui">◆ 注意 ◆</p>
+      <p class="tagon"><span>このページのことは</span><span>他言無用です。</span></p>
+      <p class="setsumei">ここは、政府の発表には載らない話ばかり集める新聞『シャハラザードの夜』の置き場です。読んだことは誰にも言わないでください。どうしても言いたいときは、夜明け前に小声でお願いします。</p>
+      <p><a class="hairu" href="#mokuji">[ 入る ]</a></p>
+    </div>
+    <p class="kotowari">※ここは国家ロールプレイゲーム内の架空の新聞サイトです。実在の人物も出てきますが、記事も広告もすべて作り話です。史実とは関係ありません。</p>
+  </div>
+</div>
+
+<!-- 入口のページ：最新号とバックナンバー -->
+<style>
+.nagare{overflow:hidden;white-space:nowrap;background:#000;color:var(--ki);border:2px inset #888;font-weight:bold;padding:2px 0}
+.nagare span{display:inline-block;padding-left:100%;animation:nagare 24s linear infinite}
+@keyframes nagare{to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){.nagare{white-space:normal;text-align:center}.nagare span{padding-left:0}}
+.kanban .ar{font-family:"Times New Roman",serif;font-size:1.7rem;color:var(--kin);line-height:1.4}
+.kanban h1{font-family:var(--mincho);font-size:clamp(1.9rem,9vw,3rem);color:var(--ki);text-shadow:3px 3px 0 var(--aka);line-height:1.3}
+.kanban .shu{color:#fff;font-size:1rem;margin-top:4px}
+.kanban .nanashi{color:#aaa;font-size:.9rem;margin-top:6px}
+.kazu{margin-top:10px;font-size:.95rem;color:#fff}
+.kazu b{display:inline-block;font-family:"Courier New",monospace;font-size:1.25rem;background:#001a00;color:#33ff33;border:2px inset #777;padding:0 5px;letter-spacing:.2em;font-variant-numeric:tabular-nums}
+.koushin{font-size:.85rem;color:#ccc;margin-top:4px}
+.new{color:var(--aka);font-weight:bold;font-style:italic;animation:tenmetsu 1s steps(1) infinite}
+.saishin{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}
+.saishin .e{flex:0 0 200px;border:3px outset #bbb;background:#fff;padding:3px;line-height:0}
+.saishin .t{flex:1 1 240px;min-width:0}
+.saishin .gou{font-size:1.2rem;font-weight:bold}
+.saishin ul{margin:6px 0;padding-left:1.3em}
+.yomu{font-size:1.2rem;font-weight:bold}
+.hyo-wrap{overflow-x:auto}
+table.hyo{width:100%;border-collapse:separate;border-spacing:2px;border:3px outset #999;background:#c0c0c0}
+table.hyo th,table.hyo td{border:2px inset #999;padding:6px 8px;vertical-align:top;background:#fff;text-align:left}
+table.hyo th{background:#000080;color:#fff;text-align:center;white-space:nowrap}
+table.hyo td.gou{white-space:nowrap;font-weight:bold}
+.koji{display:inline-block;white-space:nowrap;padding:2px 10px;font-weight:bold;color:#000;border:2px solid #000;background:repeating-linear-gradient(-45deg,#ffd800 0 10px,#000 10px 12px,#ffd800 12px 22px)}
+.koji span{background:#ffd800;padding:0 4px}
+dl.shirase{margin:0}
+dl.shirase dt{font-weight:bold;color:#000080}
+dl.shirase dd{margin:0 0 6px 1em}
+</style>
+<div class="view" id="mokuji">
+  <div class="wrap">
+    <div class="nagare"><span>★ 第2号（1947年12月付）公開中 ★ 創刊号はバックナンバーで読めます ★ 噂話の持ち込み歓迎します ★</span></div>
+
+    <div class="kuro kanban">
+      <p class="ar" lang="ar" dir="rtl">ليالي شهرزاد</p>
+      <h1>シャハラザードの夜</h1>
+      <p class="shu">中東ゴシップ紙　ダマスカス発行</p>
+      <p class="kazu">あなたは <span class="yubi" aria-hidden="true">☞</span><b id="kazu" role="button" tabindex="0">001947</b> 人目の訪問者です。</p>
+      <p class="koushin">最終更新：1947/12/??</p>
+      <p class="yoru" id="yoru" hidden>☾ 今夜の合言葉は「夜明け前」です。夜が明けると、この一行は消えます。</p>
+    </div>
+
+    <div class="ita">
+      <h2>■ 最新号</h2>
+      <div class="saishin">
+        <a class="e" href="#dai2gou"><img src="thumbs/dai2gou_1men.jpg" width="560" height="832" alt="第2号の1面"></a>
+        <div class="t">
+          <p class="gou">第2号 <span class="new">NEW!</span></p>
+          <p>1947年12月付（全10面。色刷りの広告と折込チラシつき）</p>
+          <ul>
+            <li>「栄転」の裏に消えた十二万ポンド</li>
+            <li>元外相に聞く　「横断幕では綿花は運べぬのだよ」</li>
+            <li>茶卓は三つ、敵は二つ　ヒジャーズ駅裏の「インド宿」</li>
+          </ul>
+          <p><a class="yomu" href="#dai2gou">[ 第2号を読む ]</a></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ita">
+      <h2>■ バックナンバー</h2>
+      <div class="hyo-wrap">
+        <table class="hyo">
+          <thead><tr><th>号</th><th>日付・内容</th><th>入口</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="gou">第3号</td>
+              <td>準備中。</td>
+              <td><span class="koji"><span>工事中</span></span></td>
+            </tr>
+            <tr>
+              <td class="gou">第2号</td>
+              <td>1947年12月付・全10面。「『栄転』の裏に消えた十二万ポンド」、元外相に聞く、旅人に聞く（タイの夫婦）ほか</td>
+              <td><a href="#dai2gou">読む</a></td>
+            </tr>
+            <tr>
+              <td class="gou">創刊号</td>
+              <td>1947年8月付・全8面。「真夜中の勝利速報」、旅人に聞く「『フランス連合』とは何者か」ほか</td>
+              <td><a href="#dai1gou">読む</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="ita">
+      <h2>■ お知らせ</h2>
+      <dl class="shirase">
+        <dt>1947 夏</dt>
+        <dd>第2号発売中！<br>変更点：紙面サイズ（1:2→タブロイド判）</dd>
+      </dl>
+    </div>
+
+    <div class="ita" id="aiBox" hidden>
+      <form id="aiForm" class="ai">
+        <label for="aiIn">合言葉</label>
+        <input id="aiIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button type="submit">入る</button>
+      </form>
+      <p id="aiMsg" class="aimsg" role="status"></p>
+    </div>
+
+    <div class="ita">
+      <h2>■ 噂話の持ち込み先</h2>
+      <p>噂話はいつでも募集しています。近隣諸国からのタレコミも歓迎。編集部は旧市街の路地裏、片耳の欠けた虎猫が目印です。</p>
+    </div>
+
+    <p class="kotowari">このサイトと『シャハラザードの夜』は、国家ロールプレイゲーム内の架空の新聞です。実在の政治家や歌手も登場しますが、記事・広告はすべて創作であり、史実とは関係ありません。カウンターの数字は飾りです。</p>
+  </div>
+</div>
+
+<!-- 紙面を開いた画面：上に戻るための帯、その下に紙面 -->
+<style>
+#issue{position:fixed;inset:0;flex-direction:column;background:#1e2a25}
+#issue .obi{flex:0 0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#c0c0c0;border-bottom:3px ridge #888;padding:6px 10px}
+#issue .modoru{display:inline-block;background:#c0c0c0;color:#000;text-decoration:none;font-weight:bold;border:3px outset #eee;padding:4px 12px}
+#issue .modoru:active{border-style:inset}
+#issue .dore{font-weight:bold}
+#issue iframe{flex:1 1 auto;width:100%;min-height:0;border:0;background:#1e2a25}
+</style>
+<!-- 会員のページ：合言葉を入れた人だけが開ける -->
+<style>
+.yoru{margin-top:8px;color:#ffff66;font-weight:bold;animation:tenmetsu 1.6s steps(1) infinite}
+.ai{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ai label{font-weight:bold}
+.ai input{flex:1 1 9em;min-width:0;font:inherit;padding:4px 6px;border:3px inset #999;background:#fff;color:#000;-webkit-text-fill-color:#000;caret-color:#000;color-scheme:light}
+.ai button,.kaiin button{background:#c0c0c0;color:#000;font:inherit;font-weight:bold;border:3px outset #eee;padding:4px 14px;cursor:pointer}
+.kaiin a.yomu{color:#ffff66}
+.aimsg{min-height:1.4em;margin:.4em 0 0;color:var(--aka);font-weight:bold}
+.shou2{margin:14px 0 0}
+.shou2 img{display:block;width:100%;height:auto;box-shadow:0 3px 10px rgba(0,0,0,.45)}
+.shou2 p{text-align:center;margin:.8em 0 0}
+</style>
+<div class="view kaiin" id="kaiin">
+  <div class="wrap">
+    <div class="kuro kanban">
+      <p class="ar" lang="ar" dir="rtl">ليالي شهرزاد</p>
+      <h1>夜明け前の読者の会</h1>
+    </div>
+    <div class="ita">
+      <h2>■ 会員証</h2>
+      <form id="shouForm" class="ai">
+        <label for="shouIn">お名前</label>
+        <input id="shouIn" type="text" maxlength="24" autocomplete="off">
+        <button type="submit">作る</button>
+      </form>
+      <div class="shou2" id="shou" hidden>
+        <img id="shouImg" alt="">
+        <p id="shouHozonP" hidden><button type="button" id="shouHozon">画像で保存</button></p>
+      </div>
+    </div>
+    <div class="ita">
+      <h2>■ 会員専用記事一覧</h2>
+      <ul class="ichiran">
+        <li><a href="#kiji1">編集長「シャハラザード」とは何者か ― 旧市街の茶店で囁かれる三つの説と、本当の黒幕</a></li>
+        <li><a href="#kiji2">袋小路の奥までお越しくださった、諸外国の公使・特派員・好事家の皆さまへ</a></li>
+        <li><a href="#kiji3">【極秘メモの切れ端】なぜ「ラタキア」に大学を置いたのか ― 教育改革の誰も語らぬ四つの腹づもり</a></li>
+        <li><a href="#kiji4">【極秘メモの切れ端】教室は復興党に、工場の鍵は商人に ― 議事堂で交わされた静かな密約</a></li>
+        <li><a href="#kiji5">【没メモ①】ウィーンから断られた「郵便と暗号の老伯爵」 ― 幻に終わったダマスカス招聘</a></li>
+        <li><a href="#kiji6">【没メモ②】一発の銃声もなしに大物を送り出す作法 ― 「あの秋の静養」四つの段取り</a></li>
+      </ul>
+    </div>
+    <p><a class="yomu" href="#mokuji">[ ← 一覧へ戻る ]</a></p>
+  </div>
+</div>
+
+<!-- 会員専用の記事：一覧から選んだ一本だけを見せる -->
+<div class="view kaiin" id="kiji">
+  <div class="wrap">
+    <p><a class="yomu" href="#kaiin">[ ← 会員のページへ戻る ]</a></p>
+    <div class="ita kiji" data-kiji="1">
+      <h3>編集長「シャハラザード」とは何者か ― 旧市街の茶店で囁かれる三つの説と、本当の黒幕</h3>
+      <p>創刊号を出してからというもの、官庁街の売店やサーリヒーエ通りのカフェでは、「いったい誰が『シャハラザード』などという名でこんな新聞を刷っているのか」という当てっこが絶えないらしい。編集部の耳に届いた有力な推理は、だいたい次の三つに分かれている。</p>
+      <dl>
+        <dt>第一の説「女流サロンの仕業」</dt>
+        <dd>婦人欄やディオールの長いスカートの皮肉が妙に細かいため、旧市街の水曜サロンに出入りする女流文士か、台所の奥でペンを握る主婦作家の一派が書いているのではないか、という見立てである。</dd>
+        <dt>第二の説「地下潜りの老記者と若手の組」</dt>
+        <dd>委任統治の時代にフランス当局から発禁を食らって路地裏へ引っ込んだ偏屈な老記者が、ラタキアあたりから出てきた元気のいい若手に走り書きを清書させている、という説である。</dd>
+        <dt>第三の説「退屈な役人の道楽」</dt>
+        <dd>予算の数字や倉庫の帳簿、電信課の裏話まで妙に詳しいため、実は大セライ（政府庁舎）の隅で昼寝をしている書記官か、議会の後ろの席に座る無所属議員が憂さ晴らしに書いているに違いない、という疑いである。</dd>
+      </dl>
+      <p>どれも惜しいような、まるで的外れなような話だが、ひとつだけ確かな事実を白状しておこう。階下の印刷所で徹夜明けの最終ゲラが刷り上がったとき、その一番上にどっしりと座り込み、インクのついた前足で判子を押して「これで出せ」と決裁している本当の最高権力者は、ほかならぬ片耳の欠けた虎猫「監督官」である。</p>
+      <p>では、筆を握る「シャハラザード」本人はいまどこにいるのか。――それは秘密だが、もし今夜、あなたが茶店の火鉢の前でうっかり大きな声で誰かの悪口を言ったなら、隣の卓でカルダモン珈琲をすすりながら黙って頷いている人間が、そうかもしれない。</p>
+    </div>
+    <div class="ita kiji" data-kiji="2">
+      <h3>袋小路の奥までお越しくださった、諸外国の公使・特派員・好事家の皆さまへ</h3>
+      <p>よくぞ旧市街の細い路地を抜け、この裏口までお運びくださいました。表の紙面を隅々までめくって合言葉まで見つけ出してくださったということは、あなたがただの暇な通りすがりではなく、よほどダマスカスの夜に関心をお持ちの旦那方か、遠い都からこの国の動きを窺っておられる特派員殿に違いありません。</p>
+      <p>今号では、英国発の先鋭メディア『The Royal World Network』殿より立派な色刷りの全面広告と定期広告をご出稿いただき、おかげさまで印刷所の冬の灯油代が無事に賄えました。創刊の辞の第三条でお約束したとおり、本紙は「他国の噂はその国の了解を得たものしか載せない。そのかわり、持ち込みは大歓迎する」のが揺るがぬ流儀でございます。</p>
+      <p>もし貴国の威勢のよい商業広告（色刷りでも墨一色でも）、貴国からシリアを旅する風変わりな旅行者の見聞記、あるいは「うちの国のこんな噂をダマスカスの茶店で笑ってほしい」という耳寄りな持ち込みがございましたら、夜明け前ならいつでも編集部の裏戸を叩いてください。</p>
+      <p class="komidashi">【こっそり予告：第3号（1948年春・3〜4月発行予定）の仕込み帳】</p>
+      <p>次の春号では、紙面の都合で泣く泣く机の引き出しへしまった以下の極上ネタを並べる算段でございます。</p>
+      <ul>
+        <li>大型新連載： 警察より先に呼ばれる旧市街の義侠肌『路地裏の旦那衆 ― カバダーイと夜の街角』</li>
+        <li>海外奇聞特集： ダマスカスの若者が脱ぎ捨てた赤い帽子を、海の向こうの摩天楼でジャズ楽士がかぶる不思議</li>
+        <li>前号の伏線回収： 3面で前外相が「条約草案の革鞄だった」と笑ったサン・ジョルジュ・ホテルの忘れ物――外務省電信課、徹夜三時間の暗号解読の真相</li>
+        <li>春の現場ルポ： 自由港の手漕ぎハシケ、ハマーの水車が止まると眠れない老人たち、そしてダマスク・ローズの夜明け前</li>
+      </ul>
+      <p>それでは、春の嵐が吹くころに、また茶店の隅でお目にかかりましょう。</p>
+    </div>
+    <div class="ita kiji" data-kiji="3">
+      <h3>【極秘メモの切れ端】なぜ「ラタキア」に大学を置いたのか ― 教育改革の誰も語らぬ四つの腹づもり</h3>
+      <p>この秋、政府がフランス式の学位と学部をすべて廃し、国内に目的別の「四つの大学」と全県の実技学校を置く大改革を発表したとき、表向きの説明は「国を富ませる実学とアラビア語教育の振興」という立派なお題目ばかりだった。</p>
+      <p>ところが先日、教育省の制度検討委員会に近い古参役人が、マルジェ広場裏の茶店で酔いに任せて漏らしたところによると、この制度の設計図の余白には、公式発表には一文字も書かれなかった「四つの現実的な腹づもり」が記されていたのだという。</p>
+      <dl>
+        <dt>なぜアレッポに大学を置いたのか</dt>
+        <dd>表向きは翻訳と教員養成のためだが、本音は「国で二番目の大都会に大学がない」というアレッポ商工業界の永年の不平を、丸ごと鎮めるためである。</dd>
+        <dt>なぜスワイダーやカーミシュリーへ真っ先に実技学校を配るのか</dt>
+        <dd>中央から離れがちなドゥルーズ山地や東の辺境の若者を、反乱の種ではなく共和国の制度のなかへ静かに繋ぎ止めるためである。</dd>
+        <dt>なぜ議員や大臣に「八年以内に大学で学べ、早く入った者は検討委員会に入れる」と課したのか</dt>
+        <dd>学問をさせるためというより、古い名望家たちを「制度を作る側」へ先に抱き込んでしまい、「新制度から締め出された」と拗ねて議会で足を引っ張らせないためである。</dd>
+        <dt>そして一番の秘密――なぜ沿岸の「ラタキア」に通商大学を置いたのか</dt>
+        <dd>これまで沿岸の山地に暮らす貧しい村々の優秀な若者にとって、都の名家の縁故なしで出世できる梯子は、ホムスの士官学校へ入って軍人になる道くらいしかなかった。若くて野心のある秀才ばかりが軍服を着てしまえば、十年後、十五年後に何が起きるかは、スペインの外電を見るまでもなく明らかである。そこで政府は、「軍に入らなくても、海運と会計と外国語を学べば立派に上へ行ける道」を、わざわざラタキアの海辺に用意したというわけだ。</dd>
+      </dl>
+      <p>この話を聞いたあと、ラタキア帰りの葉タバコ商人から、妙に印象に残る土産話を聞いた。先月、ラタキア背後の山あいの村カルダーハに住む、やけに目の鋭い十七歳の優等生が、机の上に置いてあった士官学校の入学案内をあっさり火鉢へ放り込み、代わりにラタキア通商大学の海運・会計課程の願書を取り寄せたのだという。</p>
+      <p>ダマスカスの茶店では誰も気にも留めない、田舎の少年の進路変更にすぎない。だが、もしこの国の二十年後を覗き見ることができたなら、案外、国連のどの決議よりも大きな分かれ道だったのかもしれない。</p>
+    </div>
+    <div class="ita kiji" data-kiji="4">
+      <h3>【極秘メモの切れ端】教室は復興党に、工場の鍵は商人に ― 議事堂で交わされた静かな密約</h3>
+      <p>夏の選挙のあと、社会主義を掲げる復興党（バアス党）のミシェル・アフラク氏が教育大臣の椅子に座ると決まった晩、旧市街のハリーカ商館街やアブー・ルンマーネの洋館では、ダマスカス屈指の繊維・セメント資本「アル＝フマーシーヤ（五社連合）」の大旦那衆が、水たばこの火を落としたまま顔を見合わせたという。</p>
+      <p>「とうとう来たか。社会主義の先生が閣僚席に座ったからには、いずれうちの紡績工場もセメント窯も『人民のもの』と言って召し上げられるに違いない。いまのうちに機械の代金をベイルートかスイスへ逃がしておこう」――そう囁き合った商人は一人や二人ではなかった。</p>
+      <p>ところがこの秋、政府が打ち出した「一九四八年・重点産業計画」と「外国資本導入要綱」の条文を見た途端、大旦那衆の顔色が一変した。そこには、社会主義の影どころか「民間所有権の法的保護（非国有化）」と「国内資本七割の枠を民間企業へ開く」という一文が、パリ仕込みの商法学者であるリズクッラー・アンターキー新経済相の手で、釘を打つように書き込まれていたからである。</p>
+      <p>議事堂の裏廊下で漏れ聞こえたところによると、マルダム首相とクワトリー大統領、そしてアレッポの大商人たちが交わした静かな算段は、まことに割り切ったものだったらしい。</p>
+      <p class="nashi">――若い理想家や農村の支持を集める復興党には、国の未来を語る「教室と教科書」を思い切って任せてしまう。その代わり、工場の煙突と銀行の金庫、つまり「工場の鍵と帳簿」だけは、法の名において永遠に商人の手へ預け、絶対に国有化の手を触れさせない。</p>
+      <p>もし若くて鼻息の荒い理想家たちを議会の外へ締め出せば、いずれ街頭でビラを撒き、兵舎の門を叩いて国じゅうをひっくり返す騒ぎになる。かといって経済の舵まで渡してしまえば、ダマスカスとアレッポの商人たちは翌朝にも金貨を詰めてベイルートへ逃げてしまい、工場は草むらに還ってしまう。だからこそ、「黒板のチョークは先生方に、工場の鍵は旦那方に」と、最初から領分をぴたりと分け合ったというわけだ。</p>
+      <p>この密約の出来栄えには、当の商館街の老主人たちも舌を巻いている。「アフラク先生が四つの大学で立派な若者を育ててくれて、うちの工場は非国有化の法律で守られるのなら、これほど都合のいい社会主義は世界じゅう探しても見当たらんよ」と、きのうも五社連合の重鎮が上機嫌で新しい紡績機の発注書に判を押していたそうである。</p>
+      <p>東のデリーでは農地も財産も取り上げられ、西のパリでは労組が毎日旗を振っている一九四七年の冬。ダマスカスの議事堂だけは、どうやら「理想」と「算盤」を同じ鍋で煮ながら、どちらも吹きこぼれさせぬ妙な火加減を覚えたらしい。</p>
+    </div>
+    <div class="ita kiji" data-kiji="5">
+      <h3>【没メモ①】ウィーンから断られた「郵便と暗号の老伯爵」 ― 幻に終わったダマスカス招聘</h3>
+      <p>この秋、ダマスカスのある省庁の奥座敷で、ずいぶん風変わりな「お雇い外国人」の招聘案がひそかに持ち上がり、そして一通の返電であっけなく立ち消えになったという話をご存じだろうか。</p>
+      <p>目をつけられたのは、欧州の都ウィーンに暮らす七十歳を越えた老紳士――かつてハプスブルク帝国の参謀本部で、敵国の電報と郵便物の整理を一手に仕切っていた伝説の「暗号と情報の達人」、マックス・ロンゲ伯爵である。独立したばかりのわが共和国は、外務も通商も国境の取締りも人手がまるで足りず、「いっそ本場のウィーンから、書類のさばき方と暗号の読み方を熟知した大ベテランを顧問に招いてしまおう」と、誰かが真顔で言い出したらしい。</p>
+      <p>わざわざ欧州筋を通じて打診を飛ばしたところ、返ってきたのはまことに素っ気ない一文だったという。</p>
+      <p class="nashi">――「あちらの老伯爵は、すでにワシントンの旦那方がオーストリアの仕事でお抱えになっておられる。ダマスカスの冬の茶を飲みに来る暇はない」。</p>
+      <p>こうして「帝国の老伯爵をダマスカスへ呼ぶ」という途方もない計画は、見積書すら作られぬまま机の引き出しの奥へ葬られた。もっとも、話を聞きつけた外務省の若い書記官たちは「よかった、危ないところだった」と胸をなでおろしているらしい。「あんな本物の老巧にダマスカスの役所へ乗り込まれたら、ベイルートのホテルの忘れ物電報どころか、課長の昼寝の時間まで全部見透かされてしまうところだった」というわけだ。</p>
+    </div>
+    <div class="ita kiji" data-kiji="6">
+      <h3>【没メモ②】一発の銃声もなしに大物を送り出す作法 ― 「あの秋の静養」四つの段取り</h3>
+      <p>表の五面では、アブー・ルンマーネの屋敷で「電話線が切れた」だの「茶菓子が山ほど届いた」だのと軽口ばかり叩いておいたが、旧市街の袋小路まで来られた読者には、あの秋の「手厚すぎる歓待」がどんな段取りで組まれていたのか、もう少しだけ種明かしをしておこう。</p>
+      <p>はじまりは夏の終わり、カイロの街角だった。表立って聞き回ることも、現地の口利きを雇うこともせず、カイロに詰めるシリアの外交官がただ公然と見えるものだけ――ある屋敷の門をくぐる客の顔ぶれ、新聞の論調、街の噂――を静かに眺め、ダマスカスとカイロを行き来する馴染みの商人が、紙には一行も書かず、口頭だけで都へ持ち帰ったのが最初の一手である。</p>
+      <p>次の一手は、カイロの政府へきちんと筋を通したうえでの「丁重なご招待」だった。「パレスチナの評議会についてぜひご高見を拝聴したい」と礼を尽くしてダマスカスへ迎え入れ、到着するや「お命を狙う不届き者がいては一大事でございます」と、新市街のはずれの立派な石造りの屋敷へ賓客としてご案内する。門の前には外套の憲兵が二人も立ち、毎日焼きたてのバクラヴァと季節の果物が運ばれるのだから、誰も文句のつけようがない。――ただ、どういうわけか屋敷の電話線だけは、秋風が吹くたびに具合が悪くなっていたのだが。</p>
+      <p>そして仕上げの三手目と四手目が、いかにもダマスカス流だった。いつまでも屋敷に引き止めておけば、やがて周囲も不審を抱く。そこで滞在の終盤に、パレスチナから一族の年長者を一人だけ招いて親しく面会させ、ウマイヤ・モスクで団結と祈りの説教を仰いだうえで、出立の挨拶にたった一文だけ、実に絶妙な言葉を残していただいたのである。</p>
+      <p class="nashi">――「パレスチナの政務と日々の暮らしを守る責務は、パレスチナ自らが選んだ代表に委ねられるべきである」。</p>
+      <p>ご本人の面子も傷つけず、それでいて現地の市長や労働組合の側からは「これで自分たちに委ねられた」と堂々と読める玉虫色のひとこと。これを土産に、政府は賓客としての礼を尽くして国境まで見送り、聖地メッカへの巡礼へと送り出した。</p>
+      <p>一発の銃声も、一滴の血も、一人の逮捕者も出さずに、ただの茶菓子と礼儀と一文の談話だけで、中東いちばんの難物をパレスチナの盤面から聖地巡礼の旅へ送り出してしまったのである。五面の風刺画を見て笑った読者も、この段取りの隅々を思い返せば、少しばかり背筋が寒くなるかもしれない。</p>
+    </div>
+    <p><a class="yomu" href="#kaiin">[ ← 会員のページへ戻る ]</a></p>
+  </div>
+</div>
+
+<!-- 隠し機能：訪問者の数字が2000になると出る、キリ番の画面 -->
+<style>
+#kiriban{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.7);padding:16px}
+#kiriban.open{display:flex}
+#kiriban .waku{max-width:420px;background:#000;color:#fff;border:6px ridge var(--kin);padding:18px 16px 16px;text-align:center}
+#kiriban .hoshi{color:#ffff66;font-weight:bold;letter-spacing:.2em;animation:tenmetsu 1s steps(1) infinite}
+#kiriban h2{margin:.4em 0;color:#ff5a5a;font-size:1.3rem;text-shadow:2px 2px 0 #ffcc00;white-space:nowrap}
+#kiriban b{font-family:"Courier New",monospace;background:#001a00;color:#33ff33;border:2px inset #777;padding:0 5px;letter-spacing:.2em}
+#kiriban p{margin:.6em 0;line-height:1.8}
+#kiriban .aik{color:#ffff66;font-weight:bold;font-size:1.2em}
+#kiriban button{margin-top:.6em;background:#c0c0c0;color:#000;font:inherit;font-weight:bold;border:3px outset #eee;padding:4px 16px;cursor:pointer}
+#kazu{cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:manipulation;border:3px outset #9c9;letter-spacing:.1em;padding:0 3px}
+.kazu{font-size:.86rem;white-space:nowrap}
+#kazu:active{border-style:inset}
+.yubi{color:#ffff66;margin-right:4px;animation:tenmetsu 1s steps(1) infinite}
+</style>
+<div id="kiriban" role="dialog" aria-modal="true" aria-label="キリ番">
+  <div class="waku">
+    <p class="hoshi">★☆★☆★☆★</p>
+    <h2>キリ番おめでとうございます</h2>
+    <p>あなたは <b>002000</b> 人目の訪問者です。</p>
+    <p>記念に、掲示板へご報告ください。</p>
+    <p id="kiriAi">合言葉は「<span class="aik">夜明け前</span>」です。</p>
+    <p id="kiriHiru" hidden>夜明け前にキリ番を踏むと......？</p>
+    <p class="hoshi">★☆★☆★☆★</p>
+    <button type="button" id="kiribanClose">閉じる</button>
+  </div>
+</div>
+
+<div class="view" id="issue">
+  <div class="obi">
+    <a class="modoru" href="#mokuji">[ ← 一覧へ戻る ]</a>
+    <span class="dore" id="issueName"></span>
+  </div>
+  <iframe id="issueFrame" title="紙面"></iframe>
+</div>
+
+<script>
+(function(){
+  // 号を足すときは、ここに一行足し、上の「最新号」と「バックナンバー」の表を書き換える。
+  var ISSUES={ dai1gou:{file:'dai1gou.html', name:'創刊号（1947年8月）'}, dai2gou:{file:'dai2gou.html', name:'第2号（1947年12月）'} };
+  var frame=document.getElementById('issueFrame'), nameEl=document.getElementById('issueName'), opened='';
+  // 隠し機能：会員の入口は、読む人の時計で夜10時から、その日の夜明けまでのあいだだけ開く。そのあいだ、看板の下に夜明けまでの残り時間を出す。合言葉はキリ番の画面で教える。
+  var AIKOTOBA=['夜明け前','よあけまえ','夜明前','ヨアケマエ'], kaiinFlag=false;
+  try{ localStorage.removeItem('shahrazad_kaiin'); }catch(e){}
+  function kaiinOK(){ return kaiinFlag; }
+  // 夜明けの時刻（午前0時からの分）を、日付から大まかに計算する。東京あたりの緯度と経度で、太陽が地平線の下およそ7度に来る時刻を夜明けとみなす。
+  function yoake(d){
+    var N=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(d.getFullYear(),0,0))/864e5), r=Math.PI/180, lat=35.7*r;
+    var dec=-23.44*r*Math.cos(2*Math.PI*(N+10)/365), B=2*Math.PI*(N-81)/364, eot=9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B);
+    var c=(Math.sin(-7.36*r)-Math.sin(lat)*Math.sin(dec))/(Math.cos(lat)*Math.cos(dec)), w=Math.acos(Math.max(-1,Math.min(1,c)))/r;
+    return 720-4*(139.7-135)-eot-4*w;
+  }
+  // 夜明けまでの残りの分。夜10時から夜明けまでのあいだは0より大きい数、それ以外は0を返す。
+  function nokori(){
+    var ima=new Date(), fun=ima.getHours()*60+ima.getMinutes(), yoi=(fun>=22*60);
+    var asa=yoi?new Date(ima.getFullYear(),ima.getMonth(),ima.getDate()+1):ima, y=Math.round(yoake(asa));
+    return yoi ? (1440-fun+y) : (fun<y ? y-fun : 0);
+  }
+  function yoruKa(){ return nokori()>0; }
+  function yoruDasu(){
+    var n=nokori(), el=document.getElementById('yoru');
+    el.hidden=!(n>0);
+    document.getElementById('aiBox').hidden=!(n>0);
+    el.textContent='☾ 夜明けまで、あと'+(n>=60?Math.floor(n/60)+'時間':'')+(n%60)+'分です。';
+    if(!(n>0) && /^(kaiin|kiji)$/.test(document.body.getAttribute('data-view')||'')){ route(); }
+  }
+  window.__yoake=yoake;
+  yoruDasu(); setInterval(yoruDasu, 60000);
+  document.getElementById('aiForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var v=document.getElementById('aiIn').value.replace(/[\s　「」]/g,''), msg=document.getElementById('aiMsg');
+    if(!yoruKa()){ msg.textContent='夜10時から夜明けまで'; return; }
+    if(AIKOTOBA.indexOf(v)>=0){ kaiinFlag=true; msg.textContent=''; document.getElementById('aiIn').value=''; if(location.hash!=='#kaiin'){ location.hash='#kaiin'; } route(); }
+    else{ msg.textContent=(v===''?'合言葉を入れてください。':'合言葉が違います。'); }
+  });
+  // 会員証は一枚の絵として描く。会員番号・肩書・写真の枠の横顔は、入れた名前の文字から決まる。
+  var shouBlob=null;
+  function shouEgaku(na){
+    var W=1200,H=760,c=document.createElement('canvas'); c.width=W; c.height=H; var x=c.getContext('2d'), i, k, px, py;
+    var h=1947; for(i=0;i<na.length;i++){ h=(h*31+na.charCodeAt(i))%9973; }
+    var no=('0000'+(h+1)).slice(-4), kata=['公使','特派員','好事家'][h%3], boushi=(h>>2)%4, hige=(h>>4)%3;
+    var MIN='"Hiragino Mincho ProN","Yu Mincho","MS PMincho","Noto Serif CJK JP","Noto Serif JP",serif', GO='"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans CJK JP","Noto Sans JP",sans-serif', AR='"Geeza Pro","Noto Naskh Arabic","Amiri","Times New Roman",serif';
+    var SUMI='#171512', AKA='#8a1a1a', KAMI='#f3ead4';
+    x.fillStyle=KAMI; x.fillRect(0,0,W,H);
+    // 地模様：薄い波線を二組重ねた網目
+    x.strokeStyle='rgba(138,26,26,.11)'; x.lineWidth=1.5;
+    for(k=0;k<68;k++){ x.beginPath(); for(px=0;px<=W;px+=8){ py=30+Math.floor(k/2)*22+Math.sin(px/38+Math.floor(k/2)*0.9+(k%2)*Math.PI)*9; if(px===0){ x.moveTo(px,py); } else { x.lineTo(px,py); } } x.stroke(); }
+    // 縁と飾り罫
+    x.strokeStyle=AKA; x.lineWidth=12; x.strokeRect(16,16,W-32,H-32);
+    x.strokeStyle=SUMI; x.lineWidth=2; x.strokeRect(34,34,W-68,H-68);
+    function kazari(y){ x.strokeStyle=SUMI; x.lineWidth=2; x.beginPath(); x.moveTo(56,y-10); x.lineTo(W-56,y-10); x.moveTo(56,y+10); x.lineTo(W-56,y+10); x.stroke(); for(var q=68;q<W-60;q+=24){ x.beginPath(); x.arc(q,y,5,0,7); x.stroke(); x.beginPath(); x.moveTo(q+5,y); x.lineTo(q+19,y); x.stroke(); } }
+    kazari(62); kazari(H-62);
+    // 題
+    x.fillStyle=SUMI; x.textBaseline='alphabetic';
+    x.textAlign='left'; x.font='800 28px '+GO; x.fillText('会　員　証', 72, 122);
+    x.font='800 52px '+MIN; x.fillText('夜明け前の読者の会', 70, 186);
+    x.textAlign='right'; x.direction='rtl'; x.font='bold 64px '+AR; x.fillText('ليالي شهرزاد', W-72, 176); x.direction='ltr';
+    x.fillRect(70,206,W-140,3);
+    // 写真の枠と、横顔の影絵
+    var fx=70, fy=232, fw=250, fh=330;
+    x.fillStyle='#e4d9bd'; x.fillRect(fx,fy,fw,fh);
+    x.save(); x.beginPath(); x.rect(fx,fy,fw,fh); x.clip(); x.translate(fx,fy); x.fillStyle=SUMI;
+    x.beginPath(); x.ellipse(140,372,150,96,0,0,7); x.fill();
+    x.beginPath(); x.moveTo(170,300); x.lineTo(172,250); x.bezierCurveTo(215,235,222,120,150,78); x.bezierCurveTo(110,58,80,85,82,120); x.lineTo(76,140); x.lineTo(70,152); x.lineTo(50,180); x.lineTo(68,190); x.lineTo(62,200); x.lineTo(70,208); x.lineTo(64,218); x.lineTo(74,242); x.bezierCurveTo(90,262,104,262,110,262); x.lineTo(108,300); x.closePath(); x.fill();
+    if(boushi===1){ x.fillStyle=AKA; x.beginPath(); x.moveTo(84,102); x.lineTo(98,44); x.lineTo(172,38); x.lineTo(190,96); x.closePath(); x.fill(); x.strokeStyle=SUMI; x.lineWidth=4; x.beginPath(); x.moveTo(168,40); x.lineTo(204,84); x.stroke(); x.fillStyle=SUMI; x.fillRect(198,82,12,26); }
+    else if(boushi===2){ x.fillStyle=SUMI; x.beginPath(); x.moveTo(92,96); x.lineTo(96,58); x.quadraticCurveTo(140,22,186,56); x.lineTo(190,96); x.closePath(); x.fill(); x.save(); x.translate(136,98); x.rotate(-0.08); x.beginPath(); x.ellipse(0,0,100,13,0,0,7); x.fill(); x.restore(); }
+    else if(boushi===3){ x.fillStyle=SUMI; x.beginPath(); x.moveTo(84,112); x.bezierCurveTo(96,44,196,40,212,124); x.lineTo(226,330); x.lineTo(150,330); x.lineTo(170,210); x.lineTo(128,116); x.closePath(); x.fill(); x.strokeStyle='#e4d9bd'; x.lineWidth=5; x.beginPath(); x.moveTo(88,96); x.quadraticCurveTo(150,70,208,100); x.moveTo(90,108); x.quadraticCurveTo(150,82,210,112); x.stroke(); }
+    x.fillStyle=SUMI;
+    if(hige===1){ x.beginPath(); x.moveTo(62,218); x.lineTo(112,258); x.lineTo(90,312); x.lineTo(58,268); x.closePath(); x.fill(); }
+    else if(hige===2){ x.beginPath(); x.ellipse(54,196,20,8,0.25,0,7); x.fill(); }
+    x.restore();
+    x.strokeStyle=SUMI; x.lineWidth=3; x.strokeRect(fx,fy,fw,fh);
+    // 項目
+    var rows=[['会員番号','第 '+no+' 号'],['お名前',na],['肩書',kata],['発行日','1947年12月'],['有効期限','夜明けまで'],['発行','『シャハラザードの夜』編集部']];
+    for(i=0;i<rows.length;i++){
+      var y=274+i*60;
+      x.textAlign='left'; x.fillStyle=SUMI; x.font='800 26px '+GO; x.fillText(rows[i][0], 370, y);
+      var fs=34; x.font='800 '+fs+'px '+MIN; while(x.measureText(rows[i][1]).width>W-70-530 && fs>14){ fs-=2; x.font='800 '+fs+'px '+MIN; }
+      x.fillText(rows[i][1], 530, y);
+      x.setLineDash([3,6]); x.strokeStyle=SUMI; x.lineWidth=2; x.beginPath(); x.moveTo(530,y+14); x.lineTo(W-70,y+14); x.stroke(); x.setLineDash([]);
+    }
+    // 猫の前足の判
+    x.save(); x.translate(850,640); x.rotate(-0.42); x.globalAlpha=.82; x.fillStyle=SUMI;
+    [[0,14,27,21],[-31,-15,10,13],[-11,-34,10,14],[12,-34,10,14],[32,-15,10,13]].forEach(function(e){ x.beginPath(); x.ellipse(e[0],e[1],e[2],e[3],0,0,7); x.fill(); }); x.restore();
+    // 赤い丸い判
+    x.save(); x.translate(1030,608); x.rotate(-0.16); x.globalAlpha=.8; x.globalCompositeOperation='multiply'; x.strokeStyle=AKA; x.fillStyle=AKA;
+    x.lineWidth=7; x.beginPath(); x.arc(0,0,82,0,7); x.stroke(); x.lineWidth=2.5; x.beginPath(); x.arc(0,0,69,0,7); x.stroke();
+    x.textAlign='center'; x.direction='rtl'; x.font='bold 42px '+AR; x.fillText('ليالي', 0, -6); x.fillText('شهرزاد', 0, 40); x.restore();
+    return c;
+  }
+  document.getElementById('shouForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var na=document.getElementById('shouIn').value.replace(/^[\s　]+|[\s　]+$/g,''); if(na===''){ return; }
+    var c=shouEgaku(na), im=document.getElementById('shouImg');
+    im.src=c.toDataURL('image/png'); im.alt='会員証（'+na+'）';
+    shouBlob=null; if(c.toBlob){ c.toBlob(function(b){ shouBlob=b; }, 'image/png'); }
+    document.getElementById('shou').hidden=false;
+  });
+  // 「画像で保存」：公開先では、ページが自分でファイルを落とすことはできず、保存の窓口を通す決まりになっている。
+  // 窓口が使えるときだけボタンを出す。使えないときは、絵を長押し（パソコンでは右クリック）して保存してもらう。
+  var hozonMado=null;
+  if(window.claude && typeof window.claude.use==='function'){
+    window.claude.use('downloads').then(function(d){ if(d){ hozonMado=d; document.getElementById('shouHozonP').hidden=false; } }).catch(function(){});
+  }
+  document.getElementById('shouHozon').addEventListener('click', function(){
+    if(!shouBlob || !hozonMado){ return; }
+    hozonMado.save({filename:'kaiinsho.png', data:shouBlob}).catch(function(){});
+  });
+  // 隠し機能：訪問者の数字は、押すたびに一つ増える。2000になったらキリ番の画面を出し、そこで合言葉を教える。
+  // 数は覚えておかない。ページを開き直すか、キリ番の画面を閉じると1947に戻るので、合言葉を忘れても、もう一度押せば見られる。
+  var kazu=document.getElementById('kazu'), kiri=document.getElementById('kiriban'), nin=1947;
+  try{ localStorage.removeItem('shahrazad_kazu'); }catch(e){}
+  function kazuDasu(){ kazu.textContent=('000000'+nin).slice(-6); }
+  function kiriTojiru(){ kiri.classList.remove('open'); nin=1947; kazuDasu(); }
+  kazuDasu();
+  kazu.addEventListener('click', function(){
+    if(nin>=2000){ return; }
+    nin++; kazuDasu();
+    if(nin===2000){ var yo=yoruKa(); document.getElementById('kiriAi').hidden=!yo; document.getElementById('kiriHiru').hidden=yo; kiri.classList.add('open'); document.getElementById('kiribanClose').focus(); }
+  });
+  document.getElementById('kiribanClose').addEventListener('click', kiriTojiru);
+  kiri.addEventListener('click', function(e){ if(e.target===kiri){ kiriTojiru(); } });
+  function route(){
+    var h=(location.hash||'').replace('#','');
+    var km=/^kiji([0-9]+)$/.exec(h), kiji=km?document.querySelector('#kiji .kiji[data-kiji="'+km[1]+'"]'):null;
+    var view = ISSUES[h] ? 'issue' : (h==='mokuji' ? 'mokuji' : ((h==='kaiin'||km) ? (kaiinOK() && yoruKa() ? (kiji?'kiji':'kaiin') : 'mokuji') : 'gate'));
+    if((h==='kaiin'||km) && view==='mokuji'){ try{ history.replaceState(null,'','#mokuji'); }catch(e){} }
+    if(view==='kiji'){ document.querySelectorAll('#kiji .kiji').forEach(function(k){ k.classList.toggle('on', k===kiji); }); }
+    if(view==='issue'){
+      if(opened!==h){ frame.src=ISSUES[h].file; opened=h; }
+      nameEl.textContent=ISSUES[h].name; frame.title=ISSUES[h].name+'の紙面';
+    }
+    document.body.setAttribute('data-view', view);
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>シャハラザードの夜 創刊号</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Shippori+Mincho:wght@500;800&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* 紙面の考え方：幅1280の固定の一枚紙。流し込みではなく割り付けで組み、記事と広告と埋め草が面積を取り合う。画面が狭ければ紙ごと縮め、記事は押して拡大して読む。 */
+:root{
+  --desk:#1e2a25; --paper:#ece3cd; --paper-deep:#dccfaf; --ink:#171512; --ink-soft:#49443a; --rule:#171512; --green:#1d4a3a;
+  --jp:"Shippori Mincho","Noto Serif CJK JP","Hiragino Mincho ProN","Yu Mincho",serif;
+  --go:"Zen Kaku Gothic New","Noto Sans CJK JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  --loud:"Zen Kaku Gothic New","Noto Sans CJK JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  --ar:"Amiri","Noto Naskh Arabic","Geeza Pro",serif;
+  --ar-display:"Aref Ruqaa","Amiri","Geeza Pro",serif;
+  --stars:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'%3E%3Cg fill='none' stroke='%23171512' stroke-width='1'%3E%3Crect x='9.5' y='2.5' width='9' height='9'/%3E%3Crect x='9.5' y='2.5' width='9' height='9' transform='rotate(45 14 7)'/%3E%3Cpath d='M0 7h7M21 7h7'/%3E%3C/g%3E%3C/svg%3E");
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .18 0 0 0 0 .1 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+  --star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='3.5' y='3.5' width='13' height='13'/%3E%3Crect x='3.5' y='3.5' width='13' height='13' transform='rotate(45 10 10)'/%3E%3C/svg%3E");
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{background:var(--desk)}
+body{margin:0;background:var(--desk);color:var(--ink);font-family:var(--jp);font-weight:500;-webkit-text-size-adjust:100%}
+h1,h2,h3,h4,p,figure,ul,ol{margin:0}
+ul{padding:0}
+.ar{font-family:var(--ar);direction:rtl;unicode-bidi:isolate}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+/* ---- 紙と机、めくりの仕組み ---- */
+.zoomer{width:1296px;margin:0 auto;padding:8px 8px 84px}
+.sheets{display:grid;gap:26px}
+.sheet{display:grid;gap:26px}
+#sheetA{order:1}#sheetB{order:2}#sheetC{order:3}#sheetD{order:4}
+.face{width:1280px;background:var(--paper) var(--grain);padding:20px 24px 22px;box-shadow:0 10px 30px rgba(0,0,0,.5);display:flex;flex-direction:column;font-size:13.5px;line-height:1.62}
+.stage.is-3d{perspective:3200px}
+.stage.is-3d .sheets{gap:0}
+.stage.is-3d .sheets{transform-style:preserve-3d}
+.stage.is-3d #sheetA{order:4;z-index:4;--z:.3px}.stage.is-3d #sheetB{order:3;z-index:3;--z:.2px}.stage.is-3d #sheetC{order:2;z-index:2;--z:.1px}.stage.is-3d #sheetD{order:1;z-index:1;--z:0px}
+.stage.is-3d .sheet{grid-area:1/1;gap:0;transform-style:preserve-3d;transform:translateZ(var(--z,0px));transition:transform 1.05s cubic-bezier(.35,.05,.2,1)}
+.stage.is-3d .sheet.gone{visibility:hidden}
+.stage.is-3d .face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.stage.is-3d .face--back{transform:rotateY(180deg)}
+.stage.is-3d .sheet.turned{transform:translateZ(var(--z,0px)) rotateY(-180deg)}
+.stage.is-3d .sheet.turned.away{transform:translateX(-118%) translateZ(var(--z,0px)) rotateY(-180deg)}
+/* ---- 見開き（画面の幅が広いとき）：紙を右半分に重ね、中央を軸にめくる ---- */
+.zoomer.is-spread{width:2576px}
+.stage.is-3d.is-spread .sheets{width:2560px;transform:translateX(var(--shift,0px));transition:transform 1.05s cubic-bezier(.35,.05,.2,1)}
+.stage.is-3d.is-spread .sheet{justify-self:end;width:1280px;transform-origin:0 50%}
+.stage.is-3d.is-spread #sheetA{z-index:4;--z:6px}.stage.is-3d.is-spread #sheetB{z-index:3;--z:4px}.stage.is-3d.is-spread #sheetC{z-index:2;--z:2px}.stage.is-3d.is-spread #sheetD{z-index:1;--z:0px}
+.stage.is-3d.is-spread #sheetA.turned{z-index:1;--z:0px}.stage.is-3d.is-spread #sheetB.turned{z-index:2;--z:2px}.stage.is-3d.is-spread #sheetC.turned{z-index:3;--z:4px}.stage.is-3d.is-spread #sheetD.turned{z-index:4;--z:6px}
+/* ---- 割り付けの部品 ---- */
+.row{display:flex;align-items:stretch}
+.col{display:flex;flex-direction:column;min-width:0}
+.row>.col+.col,.row>.cell+.cell{border-left:1px solid var(--rule);margin-left:11px;padding-left:11px}
+.cell{min-width:0}
+.it{padding:7px 0 8px;border-top:1px solid var(--rule);min-width:0}
+.col>.it:first-child,.it.first{border-top:0;padding-top:0}
+.it.heavy{border-top:3px solid var(--rule)}
+.it.dbl{border-top:3px double var(--rule)}
+.grow{flex:1 1 auto}
+.tx p{text-align:justify}
+.tx p+p{text-indent:1em}
+.c2{columns:2;column-gap:14px;column-rule:1px solid rgba(23,21,18,.55)}
+.c3{columns:3;column-gap:13px;column-rule:1px solid rgba(23,21,18,.55)}
+h2,h3,h4{text-wrap:balance;word-break:auto-phrase}
+/* ---- 見出しの型 ---- */
+.kicker{display:block;text-align:right;font-family:var(--ar);direction:rtl;font-weight:700;font-size:15.5px;line-height:1.45}
+.tag{display:inline-block;background:var(--ink);color:var(--paper);font-family:var(--go);font-weight:900;font-size:11.5px;letter-spacing:.2em;padding:1px 8px 1px 10px}
+.tag--green{background:var(--green)}
+.tagline{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 8px;margin-bottom:3px}
+.tagline .ar{font-weight:700;font-size:15px}
+.deck{font-family:var(--go);font-weight:700;font-size:14px;line-height:1.4;margin:4px 0 6px}
+.hl-m{font-weight:800;font-size:21px;line-height:1.25;margin:1px 0 5px}
+.hl-s{font-family:var(--go);font-weight:900;font-size:15.5px;line-height:1.3;margin:0 0 3px}
+.mini-h{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-family:var(--go);font-weight:900;font-size:13px;letter-spacing:.14em;border-bottom:1px solid var(--rule);margin-bottom:4px}
+.mini-h .ar{font-size:14.5px;letter-spacing:0;font-weight:700}
+.small{font-size:12.3px;line-height:1.55}
+.jump{font-family:var(--go);font-weight:700;font-size:12px;text-align:right;margin-top:3px}
+/* ---- 写真 ---- */
+.photo{border:1px solid var(--rule);padding:3px;background:var(--paper-deep)}
+.photo .im{display:block;position:relative;overflow:hidden}
+.photo img{display:block;width:100%;height:auto;filter:grayscale(1) contrast(1.12) sepia(.22)}
+.photo .im::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 1px 1px,rgba(23,21,18,.3) .6px,transparent 1.1px) 0 0/3px 3px;mix-blend-mode:multiply;pointer-events:none}
+.photo figcaption{font-family:var(--go);font-weight:700;font-size:11px;line-height:1.45;padding:3px 1px 0}
+/* ---- 広告 ---- */
+.ad{border:3px double var(--rule);padding:8px 10px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.ad .ad-ar{font-family:var(--ar-display);direction:rtl;font-weight:700;font-size:25px;line-height:1.3}
+.ad b{font-family:var(--go);font-weight:900;font-size:16px;letter-spacing:.05em;line-height:1.3}
+.ad p{font-size:12px;line-height:1.5}
+.ad small{font-family:var(--go);font-weight:700;font-size:10.5px;border-top:1px solid currentColor;padding-top:2px;margin-top:3px}
+.ad--inv{background:var(--ink);color:var(--paper);border-color:var(--paper);outline:2px solid var(--ink);outline-offset:-1px}
+.ad--green{border:2px solid var(--green);color:var(--green)}
+.ad--dash{border:2px dashed var(--rule)}
+.ad--big{gap:5px}
+.ad--big .ad-ar{font-size:36px}
+.ad--big b{font-size:21px}
+.ad--big p{font-size:14px;line-height:1.6}
+.ad--big small{font-size:12px}
+/* ---- アラブ風の飾り：八芒星の印とアーチ形の枠 ---- */
+.star,.mini-h::before,.tag::before{content:"";display:inline-block;flex:none;width:.85em;height:.85em;background:currentColor;-webkit-mask:var(--star) center/contain no-repeat;mask:var(--star) center/contain no-repeat}
+.mini-h{justify-content:flex-start}
+.mini-h::before{margin-right:1px;align-self:center}
+.tag::before{margin-right:6px;vertical-align:-.08em}
+.kind .star{align-self:center;width:13px;height:13px}
+.ad--arch{border:0;outline:0;border-radius:50% 50% 0 0/86px 86px 0 0;padding-top:64px;box-shadow:inset 0 0 0 3px var(--ink),inset 0 0 0 4px var(--paper),inset 0 0 0 8px var(--ink),inset 0 0 0 9px var(--paper)}
+.arch .im{border-radius:50% 50% 0 0/74px 74px 0 0}
+.arch{border-radius:50% 50% 0 0/78px 78px 0 0}
+/* ---- 4ページ版で足した部品 ---- */
+.photo .ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;padding:8px;font-family:var(--go);font-size:12px;color:var(--ink-soft);background:repeating-linear-gradient(45deg,transparent 0 9px,rgba(23,21,18,.1) 9px 10px)}
+.photo .ph b{font-size:14px;color:var(--ink)}
+.pano .ph{aspect-ratio:auto!important;height:330px}
+.banner{background:var(--ink);color:var(--paper);font-family:var(--go);font-weight:900;font-size:17px;letter-spacing:.32em;text-align:center;padding:3px 0;margin-top:8px}
+.qa .q{font-family:var(--go);font-weight:700;text-indent:0!important;margin-top:.35em}
+.qa .q+p{text-indent:0}
+.box--two{columns:2;column-gap:22px}
+.box--two h3{column-span:all}
+.cls--row{display:flex;gap:0 18px;flex-wrap:wrap}
+.cls--row li{flex:1 1 30%}
+.tx .sub{font-family:var(--go);font-weight:900;font-size:14.5px;line-height:1.35;text-align:left;text-indent:0!important;margin:.55em 0 .15em;break-after:avoid;border-bottom:1px solid var(--rule)}
+.tx .sub:first-child{margin-top:0}
+.tx .sub+p{text-indent:0}
+.bookhl{font-family:var(--go);font-weight:900;font-size:16px;line-height:1.3;border:2px solid var(--rule);padding:3px 7px;margin-bottom:5px}
+.bookhl small{display:block;font-size:12px;font-weight:700}
+.stretch{display:flex;flex-direction:column;flex:4 1 auto}
+.stretch>.photo{flex:1 1 auto;display:flex;flex-direction:column}
+.stretch>.photo>.im{flex:1 1 auto;aspect-ratio:var(--ar,1.5);min-height:0}
+.stretch>.photo>.im>img{position:absolute;inset:0;width:100%;height:100%!important;object-fit:cover}
+.stretch>.photo>.ph{flex:1 1 auto}
+.pano>.im{--ar:2.1}
+[data-read="cat"] img{object-position:24% 50%}
+.reader-paper .photo .im{aspect-ratio:auto!important}
+.reader-paper .photo img{position:static!important;height:auto!important}
+/* ---- 8ページ版で足した部品 ---- */
+/* ブロックを方眼に置く割り付け（2面から8面） */
+.mosaic{flex:1 1 auto;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:minmax(34px,auto);gap:17px;margin-top:10px;overflow:hidden;padding-top:1px}
+.blk{position:relative;min-width:0;min-height:0;display:flex;flex-direction:column}
+.blk::before{content:"";position:absolute;left:-9px;top:0;bottom:0;border-left:1px solid var(--rule)}
+.blk::after{content:"";position:absolute;top:-9px;left:0;right:0;border-top:1px solid var(--rule)}
+.blk>.photo.fill{flex:1000 1 0;min-height:var(--minph,230px)}
+.blk>.side{flex:1000 1 auto;min-height:0}
+.blk>.photo.toon{flex:none}
+.fin{flex:1 1 0;min-height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;container-type:size}
+.fin b{display:none;flex:none;width:44px;height:12px;background:var(--ink);-webkit-mask:var(--star) left/12px 12px repeat-x;mask:var(--star) left/12px 12px repeat-x;opacity:.8}
+.reader-paper .fin{display:none}
+.tx.mid{font-size:12.9px;line-height:1.6}
+.tx .sub{break-inside:avoid}
+/* 文字だけのブロックに余りが出たとき、行間を少し広げて埋めるための指定（倍率は下のスクリプトが入れる） */
+.blk{line-height:calc(1.62*var(--lh,1))}
+.blk .small{line-height:calc(1.55*var(--lh,1))}
+.blk .tx.mid{line-height:calc(1.6*var(--lh,1))}
+.blk .cls li{line-height:calc(1.5*var(--lh,1))}
+.blk .price,.blk .terms,.blk .seatkey{line-height:calc(1.6*var(--lh,1))}
+.blk.center{justify-content:center;align-items:center}
+.blk.center .mid-box{max-width:640px;text-align:center}
+.blk.center .mini-h{justify-content:center}
+.face.v2 .bands{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-between}
+.c4{columns:4;column-gap:13px;column-rule:1px solid rgba(23,21,18,.55)}
+.side{display:flex;gap:12px;align-items:stretch}
+.side>.body{flex:1 1 0;min-width:0}
+.photo.fill{display:flex;flex-direction:column;align-self:stretch}
+.photo.fill>.im{flex:1 1 auto;min-height:170px}
+.photo.fill>.im>img{position:absolute;inset:0;width:100%;height:100%!important;object-fit:cover}
+.reader-paper .side{display:block}
+/* 風刺画：線画なので網点と色づけは掛けず、白地を紙の色になじませる */
+.photo.toon{background:var(--paper);margin:0}
+.toon .im::after{display:none}
+.toon img{filter:grayscale(1) contrast(1.12);mix-blend-mode:multiply}
+.toon-h{display:flex;align-items:baseline;gap:8px;font-family:var(--go);font-weight:900;font-size:14px;border-bottom:1px solid var(--rule);padding:0 2px 2px;margin-bottom:3px}
+.toon-h span{background:var(--ink);color:var(--paper);font-size:11px;letter-spacing:.2em;padding:0 6px 0 8px}
+.photo.toon figcaption{font-family:inherit;font-weight:800;font-size:12.6px;line-height:1.5;text-align:center;padding:4px 4px 2px}
+.photo.toon figcaption i{display:block;font-style:normal;font-family:var(--go);font-weight:700;font-size:11.5px}
+/* アラビア語の題字は下に点と払いが出るので、次の行とのあいだを空ける */
+.face .mast .name-ar{font-size:120px;line-height:1;padding:6px 0 40px}
+.face .mast .name-jp{margin-top:0}
+.face .runhead{padding:5px 0 9px}
+.face .runhead .name{line-height:1.2}
+.seats{display:flex;height:24px;border:1px solid var(--rule);margin:5px 0 6px}
+.seats span+span{border-left:2px solid var(--paper)}
+.sk1{background:var(--ink)}
+.sk2{background:var(--green)}
+.sk3{background:repeating-linear-gradient(45deg,var(--ink) 0 1.5px,transparent 1.5px 5px)}
+.sk4{background:radial-gradient(circle at 2px 2px,var(--ink) 1px,transparent 1.4px) 0 0/5px 5px}
+.seatkey{list-style:none;display:flex;flex-wrap:wrap;gap:1px 14px;font-size:12.3px;line-height:1.6}
+.seatkey i{display:inline-block;width:12px;height:12px;border:1px solid var(--rule);margin-right:5px;vertical-align:-1.5px}
+.seatkey b{font-family:var(--go)}
+.terms{list-style:none;font-size:12.6px;line-height:1.6}
+.terms li{display:flex;gap:6px;text-indent:0;padding-left:0}
+.terms li span{text-indent:0}
+.terms li b{font-family:var(--go);flex:none}
+.terms--w6 li b{width:6.1em}
+.letter{background:#f4eeda;border:1px solid var(--rule);box-shadow:3px 3px 0 rgba(23,21,18,.35);padding:9px 12px 10px;margin:8px 4px 4px 1px;font-size:12.6px;line-height:1.6;display:flex;flex-direction:column;justify-content:center}
+.letter h4{font-family:var(--go);font-weight:900;font-size:13px;letter-spacing:.1em;text-align:center;margin-bottom:5px}
+.letter .fold{display:flex;align-items:center;gap:8px;font-family:var(--go);font-weight:700;font-size:10.5px;color:var(--ink-soft);margin:7px -12px}
+.letter .fold::before,.letter .fold::after{content:"";flex:1;border-top:1px dashed var(--rule)}
+.letter b{font-family:var(--go);font-weight:900;display:block;font-size:11.5px;letter-spacing:.08em}
+.clocks{display:flex;justify-content:space-around;gap:6px;margin:6px 0 4px}
+.clocks figure{text-align:center;font-family:var(--go);font-weight:900;font-size:12px;line-height:1.35}
+.clocks svg{display:block;width:78px;height:78px;margin:0 auto 2px}
+.clocks small{display:block;font-weight:700;font-size:11px}
+/* ---- 押して拡大できる記事 ---- */
+[data-read]{cursor:zoom-in}
+[data-read]:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+</style>
+
+<div class="zoomer" id="zoomer">
+<main class="stage" id="stage">
+<div class="sheets" id="sheets">
+<div class="sheet" id="sheetA">
+<section class="face face--front" id="face-p1" aria-label="1面">
+
+<style>
+.orn{height:14px;flex:none;background:var(--stars) center/28px 14px repeat-x;border-top:2px solid var(--rule);border-bottom:2px solid var(--rule)}
+.mastrow{margin-top:8px;position:relative}
+.ear{flex:0 0 212px}
+.mast{flex:1;text-align:center;padding:0 10px;min-width:0}
+.mast h1{line-height:1}
+.mast .name-ar{display:block;font-family:var(--ar-display);font-weight:700;font-size:128px;line-height:1.02}
+.mast .name-jp{display:block;font-weight:800;font-size:44px;letter-spacing:.16em;margin-top:2px}
+.mast .kind{display:flex;justify-content:center;gap:16px;font-family:var(--go);font-weight:900;font-size:15px;color:var(--green);margin-top:4px}
+.mast .kind .ar{font-size:17px}
+.motto{font-weight:800;font-size:14.5px;margin-top:3px}
+.motto .ar{font-size:17px;color:var(--green);font-weight:700;margin-left:10px}
+.issue{border:2px solid var(--rule);text-align:center;padding:4px 6px;font-family:var(--go);font-weight:900;line-height:1.35}
+.issue b{display:block;font-size:19px;letter-spacing:.3em}
+.issue .ar{display:block;font-size:17px}
+.stamp{position:absolute;left:228px;top:14px;transform:rotate(-11deg);border:3px solid var(--green);color:var(--green);font-family:var(--loud);font-weight:900;font-size:22px;letter-spacing:.2em;padding:0 8px 0 12px;opacity:.85}
+.dateline{display:flex;justify-content:space-between;gap:12px;border-top:3px solid var(--rule);border-bottom:1px solid var(--rule);padding:2px 0;margin-top:8px;font-family:var(--go);font-weight:700;font-size:12.5px}
+.dateline .ar{font-size:15px}
+.idx li{list-style:none;display:flex;gap:4px;font-size:12px;line-height:1.5}
+.idx li{border-bottom:1px dotted var(--rule);align-items:flex-end}
+.idx li span:first-child{flex:1}
+</style>
+<div class="orn" aria-hidden="true"></div>
+<div class="row mastrow">
+  <div class="col ear">
+    <div class="it first">
+      <div class="issue"><b>創刊号</b>定価 5ピアストル　<span class="ar" lang="ar" style="display:inline;font-size:14px">الثمن ٥ قروش</span></div>
+    </div>
+    <div class="it" data-read="weather">
+      <h4 class="mini-h"><span>天気</span></h4>
+      <p class="small">ダマスカス　晴れ。日中は猛暑、夜はカシオン山から涼しい風が下りる。アレッポ　晴れ。ラタキアなど沿岸部　蒸し暑い。</p>
+    </div>
+    <div class="it grow" data-read="iftar">
+      <h4 class="mini-h"><span>日没</span></h4>
+      <p class="small">断食月の日没は午後6時半ごろ。カシオン山の高台から撃つ大砲の音が旧市街に響き、断食明けの食事（イフタール）の合図になる。</p>
+    </div>
+  </div>
+  <header class="mast">
+    <h1><span class="name-ar ar" lang="ar">ليالي شهرزاد</span><span class="name-jp">シャハラザードの夜</span></h1>
+    <p class="kind"><i class="star" aria-hidden="true"></i><span>中東ゴシップ紙</span><i class="star" aria-hidden="true"></i></p>
+    <p class="motto">夜明けが来る前に、すべての秘密を暴きましょう。</p>
+  </header>
+  <div class="col ear">
+    <div class="it first" data-read="index">
+      <h4 class="mini-h"><span>本号の主な記事</span></h4>
+      <ul class="idx"><li><span>アッバース、アサリ両議員の再戦</span><span>1面</span></li><li><span>病欠のバラーズィー議員と賭博台</span><span>2面</span></li><li><span>真夜中の勝利速報と、思わぬ窓</span><span>3面</span></li><li><span>論考　二十四議席の与党</span><span>4面</span></li><li><span>ラタキア桟橋の異臭騒ぎ</span><span>5面</span></li><li><span>モスクと市場のあいだ</span><span>6面</span></li><li><span>ルーミーを読む</span><span>7面</span></li><li><span>旅人に聞く　フランス連合とは</span><span>8面</span></li></ul>
+    </div>
+    <div class="it grow" data-read="word">
+      <h4 class="mini-h"><span>今日のアラビア語</span></h4>
+      <p class="small"><span class="ar" lang="ar" style="font-size:19px;font-weight:700">يلّا</span>（ヤッラ）　「さあ、早く」の意。店先でも食卓でも議会でも、一日に百回は耳にする。</p>
+    </div>
+  </div>
+</div>
+<div class="dateline">
+  <span>ダマスカス発行</span>
+  <span>第1号</span>
+  <span>1947年8月</span>
+  <span class="ar" lang="ar">آب ١٩٤٧ — رمضان / شوال ١٣٦٦ هـ</span>
+</div>
+
+<style>
+.main{margin-top:8px}
+.b1{flex:0 0 704px}.b2{flex:0 0 288px}.b3{flex:1}
+.hl-xl{font-weight:800;font-size:52px;line-height:1.13;letter-spacing:-.01em;margin:0 0 4px}
+.lead .kicker{font-size:27px}
+.lead .deck{font-size:17px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:3px 0;margin:6px 0 8px}
+.lead .tx p:first-child::first-letter{font-size:3.05em;font-weight:800;float:left;line-height:.95;padding:.04em .06em 0 0}
+.gap{gap:12px}
+.boxhl{border:2px solid var(--rule);padding:4px 8px;font-family:var(--go);font-weight:900;font-size:22px;line-height:1.25;margin:2px 0 5px}
+.quote{font-family:var(--loud);font-weight:900;font-size:18px;line-height:1.4;border-top:3px double var(--rule);border-bottom:3px double var(--rule);padding:5px 0;margin-top:7px;text-align:center}
+.loudhl{background:var(--ink);color:var(--paper);font-family:var(--loud);font-weight:900;font-size:22px;line-height:1.3;padding:8px 10px 9px;margin:2px 0 6px}
+.crop img{height:318px;object-fit:cover;object-position:50% 16%}
+.pano img{height:330px;object-fit:cover;object-position:50% 70%}
+.wide img{height:auto}
+.prog{list-style:none}
+.prog li{display:flex;gap:6px;border-bottom:1px dotted var(--rule);font-size:12.3px;line-height:1.6}
+.prog li b{font-family:var(--go);flex:0 0 4.2em}
+.price{list-style:none;font-size:12.3px;line-height:1.6}
+.price b{font-family:var(--go)}
+</style>
+<div class="row main">
+  <!-- 左の大きな段：トップ記事と醜聞 -->
+  <div class="col b1">
+    <article class="it lead stretch" data-read="lead">
+      <h2 class="hl-xl">議会でつかみ合った二人の議員、続きは賭博台で</h2>
+      <p class="deck">札を配る順番をめぐって口論　水差し一つと椅子一脚が犠牲に</p>
+      <figure class="photo pano">
+        <span class="im"><img src="photos/p1.jpg" alt="カードの散らばった卓と倒れた椅子、割れた水差しのある賭博室" width="1200" height="800"></span>
+        <figcaption>騒ぎのあったブルーダーンのグランド・ホテルの賭博室。椅子は翌朝まで倒れたままだったという。</figcaption>
+      </figure>
+      <div class="tx c3" style="margin-top:7px">
+          <p>先週の議会で、沿岸部と内陸部の道路予算の配分をめぐってつかみ合い寸前の口論を演じたアラウィー派のムニール・アル＝アッバース議員とスンナ派のサブリ・アル＝アサリ議員が、その週末、ブルーダーンのグランド・ホテルで鉢合わせしたという。しかも同じ賭博台である。</p>
+          <p>居合わせた客の話では、二人ははじめ互いに気づかないふりをしていたが、札を配る順番をめぐって言い争いになり、ついには卓を挟んで立ち上がった。給仕が割って入るまでに、水差しが一つと椅子が一脚だめになったという。シーア派から分かれたアラウィー派とスンナ派――もともと預言者の後継者を誰とするかで分かれた流れだが、この晩の二人が争ったのは、教義でも道路予算でもなく、親の順番だったようである。</p>
+          <p>本紙が双方の事務所に尋ねたところ、どちらも「議員はその晩、自宅で祈りを捧げていた」と答えた。賭け事はどちらの宗派でも固く禁じられている。議会では何一つ折り合わなかった二人が、この一点についてだけは、一字一句同じ見解を示したことになる。</p>
+        </div>
+    </article>
+  </div>
+  <!-- 中の段：歌手の醜聞、番組表、石鹸の広告 -->
+  <div class="col b2">
+    <article class="it" data-read="n-jo">
+      <h3 class="loudhl">人気歌手<br>マリー・ジュブラーン、<br>生放送を欠席して<br>婚礼で歌う</h3>
+      <figure class="photo crop arch">
+        <span class="im"><img src="photos/p2.jpg" alt="放送局のマイクの前で歌う女性歌手（資料写真）" width="800" height="1200"></span>
+        <figcaption>ダマスカス放送の歌謡の時間（資料写真）。写っているのは別の歌手である。</figcaption>
+      </figure>
+      <div class="tx" style="margin-top:6px">
+          <p>今年二月に開局したばかりのダマスカス放送で看板を張る歌手マリー・ジュブラーンが、先週の生放送に「喉の不調」を理由に現れず、局は急きょレコードを流して穴を埋めた。ところが同じ夜、アレッポの絹商人の婚礼でウードの伴奏に合わせて明け方まで歌っていたのを、招待客が何人も見ている。謝礼は紙幣ではなく金貨で支払われたといい、放送局の幹部は「喉は金貨で治るらしい」と苦い顔である。</p>
+        </div>
+    </article>
+    <div class="it dbl" data-read="radio-prog">
+      <h4 class="mini-h"><span>今夜のラジオ（ダマスカス放送）</span></h4>
+      <ul class="prog">
+        <li><b>日没</b><span>クルアーンの朗誦</span></li>
+        <li><b>夜8時</b><span>国連採決・勝利記念座談会（出演を希望する議員が多すぎて、まだ席順が決まっていません）</span></li>
+        <li><b>夜9時</b><span>歌謡の時間（出演者は当日まで分かりません）</span></li>
+      </ul>
+    </div>
+    
+  </div>
+  <!-- 右の細い段：街の噂の短信と埋め草 -->
+  <div class="col b3">
+    <div class="it first">
+      <div class="tagline" style="margin:0"><span class="tag tag--green">街の噂</span></div>
+    </div>
+    <article class="it" data-read="dict">
+      <h3 class="hl-s">将校クラブでフランス語の辞書が売り切れ</h3>
+      <div class="tx small">
+          <p>参謀本部の調査・統計部門を立て直すため、フランスから教範を取り寄せて若手将校を留学させる話が持ち上がってからというもの、将校クラブの売店ではフランス語の辞書と文法書が品切れになっている。昨年フランス軍が撤収したときにはこれで外国語とも縁が切れたと喜んでいた若い将校たちが、夜ごと活用表の暗記に励んでいる。オスマン軍時代を知る年配の将校の一人は「独立して一年経ったと思ったら、また動詞の活用か」とこぼしているそうだ。</p>
+        </div>
+    </article>
+    <article class="it" data-read="soap">
+      <h3 class="hl-s">アレッポの石鹸商のため息、浴場の客は大喜び</h3>
+      <div class="tx small">
+          <p>パレスチナ情勢の先行きが見えず、ハイファやヤッファ向けの荷が止まったため、アレッポの石鹸商は隊商宿の倉庫に積み上がった在庫を前にため息をついている。困った商人たちがオリーブ油と月桂樹で炊いた上物を町の公衆浴場に安く卸しはじめたので、浴場の客は「今年はやけに泡立ちがいい」と喜んでいるという。</p>
+        </div>
+    </article>
+    <div class="it heavy" data-read="price">
+      <h4 class="mini-h"><span>相場</span></h4>
+      <ul class="price"><li><b>小麦</b>　今年の不作を受けて高値。政府の買い上げは一トン三百四十ポンド。</li><li><b>石鹸</b>　ハイファ向けの荷が動き出し、一転して値上がり。</li><li><b>イワシ缶</b>　買い占め組の投げ売りつづく。</li><li><b>砂糖</b>　祝いの菓子作りで品薄。</li></ul>
+    </div>
+    <div class="it" data-read="adhan">
+      <h4 class="mini-h"><span>礼拝の呼びかけ</span></h4>
+      <p class="small">一日に五回、モスクの尖塔から礼拝の呼びかけ（アザーン）が流れる。夜明け前の一回は、断食月には早朝の食事（スフール）を終える合図でもある。</p>
+    </div>
+    
+  </div>
+</div>
+
+<style>
+.low{border-top:3px solid var(--rule);margin-top:8px;padding-top:8px}
+.box{background:var(--paper-deep);border:1px solid var(--rule);outline:1px solid var(--rule);outline-offset:2px;padding:8px 12px;margin:2px}
+.box h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:800;font-size:18px;margin-bottom:3px}
+.box h3 .ar{font-size:19px}
+.box ol{padding-left:1.4em}
+.cls{list-style:none}
+.cls li{font-size:12.2px;line-height:1.5;border-bottom:1px dotted var(--rule);padding:2px 0}
+.cls li::before{content:"☞ ";font-family:var(--go)}
+.strip{display:flex;gap:14px;align-items:center;border-top:3px double var(--rule);margin-top:8px;padding-top:6px;font-size:12.6px}
+.strip .ar{font-size:19px;font-weight:700}
+.strip b{font-family:var(--go);font-weight:900}
+.strip .next{margin-left:auto;font-family:var(--go);font-weight:900;background:var(--ink);color:var(--paper);padding:1px 10px}
+</style>
+<div class="row low">
+  <div class="cell" style="flex:1">
+    <div class="box box--two" data-read="founding">
+      <h3><span>創刊の辞</span></h3>
+      <p>ダマスカスの路地裏より、あなただけのシャハラザードが噂話をお届けします。本紙は、政府の発表には載らない話だけを集める新聞です。紙面の決まりは次の三つです。</p>
+      <ol>
+        <li>本紙に載るのはあくまで噂であり、真偽は保証しません。</li>
+        <li>紙面に何が書かれても、国の政策や条約には何の効力も及びません。正式な決定は、これまでどおり公式の発表をお待ちください。</li>
+        <li>他国の噂は、その国の了解を得たものだけを載せます。近隣諸国からの噂話の持ち込みは歓迎します。</li>
+      </ol>
+    </div>
+  </div>
+  <div class="cell col" style="flex:0 0 232px">
+    <div class="ad ad--inv grow" data-read="ad-tailor">
+      <span class="ad-ar" lang="ar">الخيّاط الدمشقي</span>
+      <b style="white-space:nowrap;font-size:15px">仕立て　ダマスカス洋服店</b>
+      <p>背広は一週間、タルブーシュ（房のついた赤い帽子）の型直しは即日。議員各位の急なご用命にも応じます。</p>
+      <small>ハミディーエ市場　二階</small>
+    </div>
+  </div>
+</div>
+</section>
+<style>
+.runhead{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:3px double var(--rule);padding:4px 0 3px;font-family:var(--go);font-weight:900;font-size:13px}
+.runhead .name{font-family:var(--ar-display);font-size:34px;line-height:1.05;font-weight:700}
+.k1{flex:0 0 326px}.k2{flex:0 0 556px}.k3{flex:1}
+.hl-l{font-weight:800;font-size:34px;line-height:1.16;margin:0 0 3px}
+.fl{float:left;width:292px;margin:3px 12px 4px 0}
+.vwrap{display:flex;flex-direction:row-reverse;gap:9px;margin-top:6px}
+.vhl{writing-mode:vertical-rl;font-family:var(--loud);font-weight:900;font-size:25px;line-height:1.2;letter-spacing:.06em;border-left:3px double var(--rule);padding-left:7px;flex:none}
+.ctr{text-align:center;border-top:3px double var(--rule);border-bottom:3px double var(--rule);padding:3px 0;font-weight:800;font-size:30px;line-height:1.2;margin:2px 0 7px}
+.inphoto{break-inside:avoid;margin-bottom:6px}
+.notice{border:2px solid var(--rule);background:var(--paper-deep);padding:6px 9px}
+.digits{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin:3px 0 5px}
+.digits span{border:1px solid var(--rule);text-align:center;font-family:var(--go);font-weight:700;font-size:11px;line-height:1.2;padding:1px 0 2px}
+.digits b{display:block;font-size:20px;line-height:1.25}
+.colophon{text-align:center;margin-top:8px}
+.colophon .ar{display:block;font-size:22px;font-weight:700;line-height:1.6;margin-top:5px}
+.colophon p{font-size:12px}
+.colophon .note{font-size:10.8px;color:var(--ink-soft)}
+</style>
+<section class="face face--back v2" id="face-p2" aria-label="2面">
+<div class="orn" aria-hidden="true"></div>
+<div class="runhead"><span>第2面</span><span class="name ar" lang="ar">ليالي شهرزاد</span><span>シャハラザードの夜　1947年8月　第1号</span></div>
+<div class="mosaic">
+<article class="blk " style="grid-area:1/1/3/8" data-read="wheat"><h3 class="hl-xl" style="font-size:38px">カーミシュリーの小麦成金、<br>ホテルを一階まるごと借り切る</h3><p class="deck">新車三台に運転手は一人　残る二台は馬が引く</p><figure class="photo fill" style="--minph:330px"><span class="im"><img alt="二頭の馬に引かれる乗用車と、後を追う子どもたち" height="800" src="photos/p3.jpg" width="1200"/></span><figcaption>馬に引かれてオリエント・パレス・ホテルへ向かう新車。通りの子どもたちが後を追った。</figcaption></figure><div class="tx c3" style="margin-top:7px"><p>駅ができて二十年あまりになる北東部の新興都市カーミシュリーから、ジャジーラの小麦で財をなした地主の一行がダマスカスに現れ、ヒジャーズ駅近くのオリエント・パレス・ホテルの一階を一週間まるごと借り切ったという。今年は全国的な不作で小麦の相場が上がったため、昨年の豊作の在庫を持っていた連中はかえって懐が暖かいらしい。アメリカ製のビュイックを三台まとめて買ったものの、運転できる者が雇った一人しかおらず、残りの二台は馬に引かせて宿まで運んだともっぱらの噂である。</p></div></article>
+<article class="blk " style="grid-area:1/8/2/13" data-read="a-giin"><h3 class="boxhl" style="font-size:24px">病欠のバラーズィー議員、保養地の賭博台に現る</h3><p class="deck">「持病の腰痛」で議会を欠席した夜に　事務所は「人違い」</p><div class="tx"><p>ハマー選出のフスニー・アル＝バラーズィー議員は、先日の議会を「持病の腰痛」で欠席した。しかし本紙の読者によれば、同じ日の夜、議員は山あいの保養地ブルーダーンのグランド・ホテルで、腰をかばう様子もなく賭博台を囲んでいたという。議員の事務所は「人違いである」と答えたが、その晩の負けは三百ポンドではなく百五十ポンドだと、額についてだけは細かく訂正してきた。</p></div><i class="fin" aria-hidden="true"><b></b></i></article>
+<article class="blk " style="grid-area:2/8/3/11" data-read="canteen"><h3 class="hl-m">議会の食堂で席替えが相次ぐ</h3><div class="tx"><p>ラタキア港の建設や軽工業への低利融資を盛り込んだ産業投資計画が発表されて以来、議会の食堂では、国民経済省の担当官が座る卓のまわりだけが妙に混み合っている。与党が二十四議席しかなく、無所属の四十七人が首を縦に振らなければ予算ひとつ通らない議会とあって、自分の選挙区に紡績工場や製糖所を呼びたい議員たちの鼻息も荒い。昼食のたびに少しずつ椅子が近づいてくるのだと、給仕たちは笑っている。</p></div><i class="fin" aria-hidden="true"><b></b></i></article>
+<div class="blk " style="grid-area:2/11/3/13"><div class="it first" data-read="wanted"><h4 class="mini-h"><span>尋ね人</span></h4>
+        <p class="small">先週の生放送の夜から行方の分からない歌手の喉を探しています。アレッポ方面で見かけたという話もあります。心当たりの方は放送局まで。</p></div><div class="it " data-read="feast"><h4 class="mini-h"><span>祭りの食卓</span></h4>
+      <p class="small">祭りの朝は、甘い菓子とカルダモン入りのコーヒーで客を迎える。昼には、羊の肉と米に炒った松の実を散らした料理が並ぶ。</p></div><i class="fin" aria-hidden="true"><b></b></i></div>
+<article class="blk " style="grid-area:3/1/4/4" data-read="portrait"><h3 class="boxhl" style="font-size:18px">古道具屋でファイサル王の肖像画が値上がり</h3><div class="tx small"><p>マルダム首相が独立後初めて一九一八年のファイサル王政府を記念する式典を開き、アンマンとバグダードへ親善使節を送ると発表してからというもの、旧市街の古道具屋では、倉庫の奥で埃をかぶっていたファイサル王の古い肖像画や絵葉書が急に売れはじめた。きのうまで共和制の美徳ばかり説いていたダマスカスの名士たちのなかにも、急に「じつは一九一八年の秋、王の馬車のすぐ横を走ったことがある」と昔話を持ち出す者が増えている。一方、イラクとの商いが多いアレッポの商人たちはもっと実務的で、「王様だろうが大統領だろうが、バグダード行きの荷物の関税が安くなるなら肖像画の十枚くらい店に飾る」と笑っているそうだ。</p></div><i class="fin" aria-hidden="true"><b></b></i></article>
+<article class="blk " style="grid-area:3/4/4/10" data-read="cat"><div class="side"><figure class="photo fill" style="flex:0 0 220px"><span class="im"><img alt="市場の布地屋の反物の上に座る虎猫" height="800" src="photos/p4.jpg" width="1200"/></span><figcaption>朝の見回りを終えた「監督官」。</figcaption></figure><div class="body"><div class="tagline"><span class="tag tag--green">街角の猫だより</span></div><h3 class="hl-m" style="font-size:25px">ハミディーエ市場の「監督官」</h3><div class="tx"><p>トタン屋根に古い弾痕の残るハミディーエ市場で、ダマスク織を扱う布地屋の軒先に、片耳の欠けた大きな虎猫が住みついている。朝いちばんに通りを端から端まで歩いて回るので、商人たちは「監督官」と呼び、肉屋は毎朝いちばんいい羊の切れ端を取っておく。</p><p>この国で猫が大事にされるのには理由がある。預言者ムハンマドが衣の袖の上で眠る猫を起こさないよう袖を切り落としたという言い伝えがあり、教友の一人は「子猫の父」を意味するアブー・フライラというあだ名で知られている。猫は清い生き物とされているので、ウマイヤ・モスクの中庭で昼寝をしていても、追い払う者はいないのである。</p></div></div></div></article>
+<div class="blk " style="grid-area:3/10/4/13"><div class="it first" data-read="lost"><h4 class="mini-h"><span>落とし物</span></h4>
+        <p class="small">サーリヒーエ通りの路面電車乗り場付近で、房つきの赤い帽子が一つ。ブルーダーンのホテルの賭博台のそばで、腰痛の膏薬が一包み。お心当たりの方は編集部まで。</p><p class="small">否決の夜、サーリヒーエ通りのアパートの下で紳士用のスリッパが片方。お心当たりのある某省の方は、奥様に知られる前に編集部まで。</p></div><div class="ad ad--dash grow" data-read="ad-driver" style="margin-top:6px">
+      <b>自動車運転教習</b>
+      <p>お車を三台お持ちで、運転手がお一人の方へ。馬より速く、確実にお教えします。</p>
+      <small>バグダード通り</small>
+    </div></div>
+<div class="blk " style="grid-area:4/1/5/5"><article class="it first" data-read="paris"><h3 class="boxhl" style="font-size:18px">パリの映画館までハリウッドだらけ、ダマスカスの仏語通も苦笑い</h3><div class="tx small"><p>アメリカとフランスのあいだで結ばれた「ビドー・マーシャル協定」により、フランスの借金が棒引きになる代わりに、パリの映画館にもアメリカ映画がどっと流れ込むことになったという。ダマスカスでフランス語の新聞や雑誌を気取って読んでいる連中は、「これでパリの文化もアメリカに押されるのか」と嘆いているが、市内の映画館の支配人たちはむしろ涼しい顔だ。どうせダマスカスの観客は、フランスの理屈っぽい芝居よりも、カウボーイが撃ち合ったり楽団が歌ったりする活劇の方が喜ぶからである。「どこの国の映画だろうが、切符が売れればそれが一番だ」というのが本音のところらしい。</p></div></article><div class="it heavy" data-read="cinema"><h4 class="mini-h"><span>映画</span></h4>
+      <p class="small">市内の映画館ではカイロから届いた音楽映画の二本立てを上映中。夏のあいだは屋上の野外席が開く。断食月のあいだ、上映は日没後から。</p></div><i class="fin" aria-hidden="true"><b></b></i></div>
+<div class="blk " style="grid-area:4/5/5/9"><article class="it first" data-read="band"><h3 class="hl-m" style="font-size:21px">音楽隊、二十九年前の楽譜を探して大慌て</h3><div class="tx"><p>記念式典の開催が決まった前夜、ダマスカスの軍楽隊ではちょっとした騒ぎが起きた。式典にふさわしい当時の行進曲の楽譜が見当たらず、年配の楽長が夜通し倉庫の木箱をひっくり返す羽目になったのである。ようやく見つかった楽譜は虫に食われて所々が読めなくなっており、当日は途中から怪しい音色が混じっていたが、来賓の議員たちは誰も気づかずに神妙な顔で拍手をしていたという。</p></div></article><div class="it heavy" data-read="greeting"><h4 class="mini-h"><span>祭りの挨拶</span></h4>
+      <p class="small"><span class="ar" lang="ar" style="font-size:18px;font-weight:700">عيد مبارك</span>（イード・ムバーラク）　「祝福された祭りを」の意。返事も同じ言葉でよい。</p></div><i class="fin" aria-hidden="true"><b></b></i></div>
+<div class="blk " style="grid-area:4/9/5/13"><article class="it first" data-read="press"><h3 class="hl-m" style="font-size:20px">騒動を当て込んだ外国人記者、猫の写真を撮って帰る</h3><div class="tx"><p>国連の採決に合わせて街が荒れると見込み、欧米の新聞社から何人もの特派員がダマスカスのホテルに乗り込んでいた。ところが分割案が否決されて通りはお祭り騒ぎになっただけなので、本社へ送る物騒な記事が書けなくなり、記者たちはホテルのロビーで退屈そうにトランプをしている。そのうちの一人は、しかたなくハミディーエ市場の猫の写真を撮って帰国したそうである。</p></div></article><div class="it heavy" data-read="market"><h4 class="mini-h"><span>市場だより</span></h4>
+      <p class="small">祭りを前に、ハミディーエ市場は夜半まで店を開けている。子どもの晴れ着とピスタチオ菓子の箱がよく売れ、仕立屋は三日先まで手がふさがっているという。</p></div><i class="fin" aria-hidden="true"><b></b></i></div>
+<article class="blk " style="grid-area:5/1/6/13" data-read="cafe"><div class="side"><h3 class="boxhl" style="font-size:19px;flex:0 0 250px;align-self:flex-start;margin:0">カフェでは国連の票読みが大流行</h3><div class="body tx c3"><p>ダマスカスのカフェでは、ターウラの手を止めて、ニューヨークの国連で次の採決に賛成が何票入るかを当てる遊びが流行している。ファーリス・アル＝フーリー代表の演説を新聞で追いつつ、賭けるのはコーヒー一杯と決まっているが、先日の否決を言い当てた学生は、店じゅうの客からおごられて夜まで帰れなかったそうである。</p></div></div></article>
+</div>
+</section>
+</div>
+<div class="sheet" id="sheetB">
+<section class="face face--front v2" id="face-p3" aria-label="3面">
+<div class="orn" aria-hidden="true"></div>
+<div class="runhead"><span>第3面</span><span class="name ar" lang="ar">ليالي شهرزاد</span><span>シャハラザードの夜　1947年8月　第1号</span></div>
+<div class="mosaic">
+<article class="blk lead" style="grid-area:1/1/5/9" data-read="victory"><h2 class="hl-xl" style="font-size:44px">真夜中の勝利速報、思わぬ窓から顔を出した幹部</h2><figure class="photo fill" style="--minph:400px"><span class="im"><img src="photos/p8.jpg" alt="夜の通りで寝間着のまま両手を挙げて喜ぶ男たち" style="object-position:68% 50%"></span><figcaption>否決の知らせに、寝間着のまま通りへ出て万歳を叫ぶ人々。</figcaption></figure><div class="tx c3" style="margin-top:7px"><p>ニューヨークとの時差のせいで、国連がパレスチナ分割案を否決したというラジオの臨時ニュースが流れたのは、ダマスカスが寝静まった真夜中すぎだった。町じゅうの男たちが寝間着のまま通りに飛び出して万歳を叫んだが、サーリヒーエ通りのアパートの二階でも、嬉しさのあまり窓を開けて手を振った某省の幹部がいる。そこは自宅ではなく若い未亡人の住まいだったため、通りで見上げた近所の住人とばっちり目が合い、あわてて鎧戸を閉めたがもう手遅れだったという。</p></div></article>
+<article class="blk " style="grid-area:1/9/3/13" data-read="parade"><h3 class="loudhl">凱旋パレードの車列順で、<br>議会が三時間揉める</h3><div class="tx"><p>ニューヨークから帰国するファーリス・アル＝フーリー代表を出迎えるため、議会では盛大な歓迎パレードを準備している。ところが、代表が乗るオープンカーのすぐ後ろの二台目に誰が乗るかで議員たちの言い争いになり、話し合いは三時間におよんだ。しまいには「車を横に三台並べて走ればいい」と言い出す者まで現れ、警備にあたる警察署長が「マルジェ広場の道幅を測ってから言ってくれ」と断ったそうである。</p></div><i class="fin" aria-hidden="true"><b></b></i></article>
+<article class="blk " style="grid-area:3/9/7/13" data-read="lady"><figure class="photo fill" style="--minph:220px"><span class="im"><img src="photos/p10.jpg" alt="街道を歩く日よけ帽の老婦人と、汗をぬぐう巡査" style="object-position:56% 50%"></span><figcaption>南の街道を行く英国の老婦人。</figcaption></figure><h3 class="hl-m" style="font-size:20px;margin-top:6px">砂漠バスで来た英国婦人、ついに南へ歩き出す</h3><div class="tx"><p>先日バグダードから長距離バスでやって来て「歩いてエルサレムへ行く」と警察署長を困らせていたイギリス人の老婦人が、分割案否決のニュースを聞くやいなや、宿の勘定を済ませて本当に南の街道へ出発した。心配した署長が途中まで巡査を一人つけたそうだが、婦人の歩くのがあまりに速く、巡査の方が昼前に音を上げてバスで帰ってきたそうだ。</p></div></article>
+<article class="blk " style="grid-area:5/1/7/6" data-read="sardine"><div class="side"><figure class="photo fill" style="flex:0 0 200px"><span class="im"><img src="photos/p9.jpg" alt="店先に積まれた缶詰と、一つを客に差し出す店の主人" style="object-position:34% 50%"></span><figcaption>店先に積まれた缶詰。値段は先週の半分である。</figcaption></figure><div class="body"><h3 class="hl-m" style="font-size:21px">買い占め商人の誤算、市場にイワシの缶詰があふれる</h3><div class="tx"><p>採決のあと南で騒乱が起きると見込んで、今のうちに保存食を買い占めていた抜け目のない商人たちが、否決の知らせを聞いて頭を抱えている。ある卸商の倉庫にはポルトガル産のイワシの缶詰が三万個も眠っているといい、今週に入ってから市場の店先にやけに安い缶詰が並びはじめた。値段が半分になったので、きのうは肉屋の主人までイワシを買って帰ったという。</p></div></div></div></article>
+<article class="blk " style="grid-area:5/6/7/9" data-read="sugar"><h3 class="boxhl" style="font-size:18px">ミーダーン地区の菓子屋、砂糖が尽きて戸を閉める</h3><div class="tx"><p>否決の知らせから三日のあいだ、祝いの菓子を買い求める客がミーダーン地区の菓子屋に押し寄せ、老舗の店でも昼すぎには棚が空になった。職人が徹夜でバクラヴァを焼いたものの、ついにはシロップにする砂糖が底をつき、三日目の昼には「砂糖が届くまでお祝いは休み」と貼り紙を出して店を閉めたという。</p></div><i class="fin" aria-hidden="true"><b></b></i></article>
+<div class="blk " style="grid-area:7/1/9/6"><article class="it first" data-read="menu"><h3 class="hl-m">カフェの品書きに、遠い国の名前が増える</h3><div class="tx c2"><p>採決で反対票を投じてくれた国々に敬意を表そうと、市内のカフェや氷屋では、それらの国の名前をつけた飲み物を競って出しはじめた。ただ、店主の方もどんな国なのかよく知らずに名前だけ借りているため、きのうある店では遠い国の名がついた氷水に、なぜかいつものあんずの蜜がかかっていた。客が理由を尋ねると、主人は「気持ちの問題だ」と答えたそうだ。</p></div></article><div class="it " data-read="word2"><h4 class="mini-h"><span>祝いのアラビア語</span></h4><p class="small"><span class="ar" lang="ar" style="font-size:19px;font-weight:700">مبروك</span>（マブルーク）　「おめでとう」の意。否決の夜から、町じゅうでこの言葉が飛び交っている。</p></div><i class="fin" aria-hidden="true"><b></b></i></div>
+<div class="blk " style="grid-area:7/6/9/9"><div class="it first" data-read="calendar"><div class="tagline"><span class="tag">今月の暦</span></div>
+    <div class="tx small"><p>今月の半ばすぎに断食月ラマダーンが明け、断食明けの祭り（イード・アル＝フィトル）が三日間つづく。昼の断食が終わるので、カフェは日中から店を開け、菓子屋は一年でいちばん忙しくなる。</p></div></div><div class="it " data-read="iftar-food"><h4 class="mini-h"><span>断食明けの一口</span></h4>
+      <p class="small">断食は、なつめやしの実と水で明けるのが習わしである。そのあとにレンズ豆のスープと、干しあんずを溶かした甘い飲み物（カマルッディーン）がつづく。</p></div><i class="fin" aria-hidden="true"><b></b></i></div>
+<div class="blk " style="grid-area:7/9/9/13"><article class="it first" data-read="baths"><h3 class="hl-l" style="font-size:26px">アレッポの公衆浴場、一夜にして泡が消える</h3><div class="tx"><p>分割案が否決されてパレスチナ向けの商売が元に戻ると見るや、アレッポの石鹸商たちは翌朝から倉庫の扉を開け、ハイファ行きのトラックに次々と荷を積みはじめた。おかげで町の公衆浴場へ安く回っていた上物の石鹸はぴたりと止まり、きのう風呂に入った客は「国連で勝った途端に、お湯の泡までなくなってしまった」とぼやいているそうだ。</p></div></article><i class="fin" aria-hidden="true"><b></b></i></div>
+<div class="blk " style="grid-area:9/1/10/6"><div class="ad grow ad--big grow" data-read="ad-sweets">
+      <span class="ad-ar" lang="ar">حلويات العيد</span>
+      <b>祭りの菓子　ご予約承ります</b>
+      <p>断食明けの祭りには、バクラヴァとマアムール（なつめやし餡やピスタチオ入りの焼き菓子）を。箱に詰めて親戚回りのお供に。</p>
+      <small>ミーダーン地区</small>
+    </div></div>
+<div class="blk " style="grid-area:9/6/10/9"><div class="ad grow" style="flex:1" data-read="ad-ice">
+      <span class="ad-ar" lang="ar">شراب التوت</span>
+      <b>氷と蜜の店</b>
+      <p>桑の実、あんず、ばら水。削りたての氷にお好みの蜜をかけます。遠い国の名前がお望みなら、それもお付けします。</p>
+      <small>ハミディーエ市場　入口わき</small>
+    </div></div>
+<div class="blk " style="grid-area:9/9/10/13"><div class="ad ad--dash grow" style="flex:1" data-read="ad-photo">
+      <b>記念写真</b>
+      <p>歓迎パレードの日のご予約は、お早めに。二台目の車に乗られる方は、とくにお急ぎください。</p>
+      <small>マルジェ広場　写真館</small>
+    </div></div>
+<div class="blk " style="grid-area:10/1/11/13" data-read="classified2"><h4 class="mini-h"><span>案内広告</span></h4><ul class="cls cls--row"><li>ポルトガル産イワシ缶詰、大口で買いたき方を求む。三万個あり。値段は相談に応ず。</li><li>パレスチナ行きトラック便、今週より再開。石鹸・布地歓迎。アレッポ輸送組合。</li><li>オープンカーを一台借りたし。歓迎パレードにて使用。なるべく前の車より大きく見えるもの。某議員事務所。</li></ul></div>
+</div>
+</section>
+<section class="face face--back v2" id="face-p4" aria-label="4面">
+<div class="orn" aria-hidden="true"></div>
+<div class="runhead"><span>第4面</span><span class="name ar" lang="ar">ليالي شهرزاد</span><span>シャハラザードの夜　1947年8月　第1号</span></div>
+<div class="mosaic">
+<article class="blk " style="grid-area:1/1/4/9" data-read="ronko1"><div class="tagline"><span class="tag">論考</span></div><h2 class="hl-xl" style="font-size:40px">二十四議席の与党と、不作の年の算盤</h2><figure class="photo fill" style="--minph:250px"><span class="im"><img src="photos/p15.jpg" alt="麦畑を進む古いトラクターと、手前で鎌を使う農民たち" style="object-position:50% 44%"></span><figcaption>ジャズィーラ地方の麦畑。開墾の機械化が急がれている。</figcaption></figure><div class="tx c3" style="margin-top:7px"><p>七月の総選挙で選ばれた独立後初の議会は、定数百二十七のうち、クーワトリー大統領を支える国民党が二十四議席にとどまった。アレッポを地盤とする人民党などの野党系が五十一議席、地方の地主や部族長を中心とする無所属が四十七議席を占め、残る五議席には国民党と選挙協力を結んだ復興党（バアス党）が初めて入った。</p><p>マルダム首相が内閣を維持するには、四十七人の無所属議員をつなぎ止めながら、春先まで「パリ帰りの教師と学生の秘密結社」と噂されていた復興党とも歩調を合わせなければならない。創設者のミシェル・アフラク氏が教育相に入ると見られているが、名望家の集まりである国民党と左派色の強い復興党の組み合わせには、双方の内部から異論が出ている。地方を見ても、ハマーでは農民運動を率いるアクラム・ホーラーニー氏が再選され、南部のドゥルーズ山地では自治をめぐって中央政府と対立するアトラシュ家が五議席すべてを取った。これからの議会は、法案ひとつごとに細かい取引が避けられない。</p><p>この寄り合い所帯が最初に向き合うのが、今年の不作である。豊作だった昨年から一転して今年の穀物収穫は平年を下回る見通しとなり、政府は穀物買い上げ機関（M.I.R.A.）の所管を財務省へ移したうえで来年六月までの存続を決め、小麦の買い上げ価格を一トン三百四十ポンドと定めた。今年の買い上げ見込み約十万トンに手持ちの在庫八万トンを足して来年にかけての需要をしのぎつつ、北東部ジャズィーラ地方には農業銀行の低利融資と農機の輸入関税免除、さらにカーミシュリーの政府穀物倉庫を投じて開墾の機械化を急ぐ方針だ。</p><p>あわせて発表された産業投資計画も、雨の量と麦の出来に振り回される財政から抜け出すための布石である。国家事業としてラタキア港を建設し、アレッポやダマスカスの紡績・製糖・石鹸工場に低利で資金を貸し付け、国内を通る送油管の通過料の一部を原油で受け取ってホムスに製油所を建てる。さらにジャズィーラの未掘削区画を外国の石油会社に開放し、ハマーでは水力発電と地元の硝酸塩を使った肥料の自給計画も検討に入った。計画の骨格は揃ったが、道路一本、工場一つ建てるにも、四十七人の無所属議員の地元をどう通すかという算盤がこれから始まる。</p></div></article>
+<div class="blk " style="grid-area:1/9/2/13"><figure class="photo toon" data-read="toon1" data-slot="t1"><div class="toon-h"><span>風刺画</span><b>両面使いの額縁</b></div><span class="im"><img src="photos/t1.jpg" alt="風刺画。壁の額縁をあわてて裏返す名士"></span><figcaption><i>「アンマンからの使節がお見えです！」</i>独立国の名士たるもの、客に合わせて壁の飾りも素早く変えねばならぬ</figcaption></figure><i class="fin" aria-hidden="true"><b></b></i></div>
+<div class="blk " style="grid-area:2/9/3/13" data-read="terms4">
+      <div class="box" style="margin:4px 2px 2px">
+        <h3><span>準加盟にあたって確かめた四点</span></h3>
+        <ol class="small"><li>両国の主権は平等である。</li><li>シリアは外交と防衛の義務を負わない。</li><li>シリアは議会の決議で脱退できる。</li><li>合意なしに外国の基地を置かない。</li></ol>
+      </div>
+    <i class="fin" aria-hidden="true"><b></b></i></div>
+<div class="blk " style="grid-area:3/9/4/13" data-read="faisal"><h4 class="mini-h"><span>ファイサル王のアラブ政府とは</span></h4><p class="small">一九一八年の秋、オスマン軍が退いたダマスカスに、メッカの太守フサインの子ファイサルがアラブ政府を立てた。一九二〇年の春にはシリア王に推されたが、その夏にフランス軍がマイサルーンの峠で王の軍を破ったので、王国は四か月ほどで終わったのである。ファイサルはのちにイラクの王となり、兄のアブドゥッラーはトランスヨルダンを治めた。この政府を記念する式典がハーシム家への敬意になるのは、そのためである。</p><i class="fin" aria-hidden="true"><b></b></i></div>
+<div class="blk " style="grid-area:4/1/5/5"><div class="it first" data-read="seats"><h4 class="mini-h"><span>新しい議会の勢力</span></h4>
+        <div class="seats" role="img" aria-label="定数127の内訳。国民党24、復興党5、無所属47、野党系51。"><span class="sk1" style="flex:24"></span><span class="sk2" style="flex:5"></span><span class="sk3" style="flex:47"></span><span class="sk4" style="flex:51"></span></div>
+        <ul class="seatkey"><li><i class="sk1"></i><b>国民党</b>　24</li><li><i class="sk2"></i><b>復興党</b>　5</li><li><i class="sk3"></i><b>無所属</b>　47</li><li><i class="sk4"></i><b>人民党など野党系</b>　51</li></ul>
+        <p class="small" style="margin-top:3px">定数は百二十七で、過半数は六十四議席である。国民党と復興党を合わせても二十九議席にしかならない。</p></div><div class="it " data-read="parties"><h4 class="mini-h"><span>議会の顔ぶれ早わかり</span></h4>
+      <ul class="terms">
+        <li><b>国民党</b><span>クーワトリー大統領とマルダム首相の与党で、ダマスカスの名望家が中心である。</span></li>
+        <li><b>人民党</b><span>アレッポを地盤とする野党で、北部の商工業者に支持が厚い。</span></li>
+        <li><b>復興党</b><span>教師のアフラク氏らが率いる新しい党で、今回はじめて議席を得た。</span></li>
+        <li><b>無所属</b><span>地方の地主や部族長が多く、法案ごとに賛否を決める。</span></li>
+      </ul></div><div class="it " data-read="mira"><h4 class="mini-h"><span>小麦の買い上げ</span></h4>
+        <ul class="terms">
+          <li><b>価格</b><span>一トンにつき三百四十ポンドで買い上げる。</span></li>
+          <li><b>数量</b><span>今年は約十万トンを見込み、倉庫には八万トンの在庫がある。</span></li>
+          <li><b>機関</b><span>買い上げ機関は財務省に移り、来年六月まで続く。</span></li>
+        </ul></div><i class="fin" aria-hidden="true"><b></b></i></div>
+<article class="blk " style="grid-area:4/5/5/13" data-read="ronko2"><div class="tagline"><span class="tag">論考</span></div><h3 class="ctr" style="font-size:34px;padding:6px 0">撤兵から一年、「準加盟」という距離感</h3><div class="tx c3"><p>フランス軍の最後の部隊がシリアを去ってから、もうすぐ一年になる。そのパリからこの夏、わが国に「フランス連合」への正式加盟を求める招請が届いた。政府はいったんこれを断ったうえで、主権の平等、外交と防衛の義務を負わないこと、議会の決議で脱退できること、合意なしに外国の基地を置かないことの四点を二国間条約で確認し、まずは協議に加わる「準加盟」から始める道を選んだ。</p><p>独立から一年で旧宗主国の枠組みに顔を出すことには、国内に根強い警戒がある。それでも政府がこの線に落ち着いたのは、通貨の保証やフランス系学校の扱いといった残務だけでなく、軍の実務上の必要があったからだ。委任統治の当局は昨年引き揚げる際、国土の測量記録や国境地帯の行政記録の大半を持ち帰ったままである。政府は今回、参謀本部の調査・統計部門を立て直すため、これらの地図や記録の写しの引き継ぎと、教範の提供、若手将校の仏軍学校への留学をフランス側に求めた。事情通のあいだでは、かつて恐れられた仏軍情報部（第二局）の手法もこの指導に含まれると囁かれている。</p><p>もっとも、ダマスカスの外交はパリばかり向いているわけではない。北では、ハサン・サカ新内閣が発足したばかりのトルコと「現状と平和の遵守と尊重」で合意をまとめた。ハタイをめぐる最終的な国境の決着は今後の協議に委ねられたが、イスケンデルン港でのシリア貨物の優遇とアレッポへの通過が認められた意味は大きい。ベイルート港に頼り切りだった北部の商工業は、ラタキア港が完成するまでの確かな出口を手に入れたことになる。</p><p>同時にマルダム首相は、一九一八年にダマスカスで樹立されたファイサル王のアラブ政府を記念する式典を独立後初めて開き、トランスヨルダンとイラクのハーシム王家へ異例の敬意を表した。近くアンマンとバグダードへ親善使節を送るという。早ければ十一月にもイギリス軍が引き揚げると言われるパレスチナの空白を前に、確かな正規軍を持つ隣国との連絡路を開いておく計算だろう。パリの地図を取り戻し、北の港を開き、南の王家と手を握る。今年の外交は、看板よりも実利で動いている。</p></div><i class="fin" aria-hidden="true"><b></b></i></article>
+<article class="blk " style="grid-area:5/1/6/9" data-read="monbu"><h3 class="boxhl" style="font-size:20px">文部省の廊下に「先生」と「学生」の足音</h3><div class="tx c3"><p>七月の総選挙で初議席を得た復興党（バアス党）の創設者、ミシェル・アフラク氏が教育相に入ると見られ、文部省の官僚たちがそわそわしているという。これまでは古い名望家や官僚出身者が座っていた椅子に、パリ帰りの教師や若い党員たちが乗り込んでくるというのだから無理もない。古参の視学官は「これからは教科書にアラブの統一だの社会主義だのが並ぶのか、それともまずは赤鉛筆の使い道から教えることになるのか」と茶をすすっているが、若い書記官たちのあいだではすでに「明日から背広の襟を正して、講義でも受ける気分で出勤しよう」とひそひそ話が交わされているそうだ。</p></div><i class="fin" aria-hidden="true"><b></b></i></article>
+<div class="blk " style="grid-area:5/9/6/13" data-read="plan"><h4 class="mini-h"><span>産業投資計画のあらまし</span></h4>
+        <ul class="terms terms--w6">
+          <li><b>ラタキア</b><span>国の事業として港を建設する。</span></li>
+          <li><b>ホムス</b><span>送油管の通過料を原油で受け取り、製油所を建てる。</span></li>
+          <li><b>ジャズィーラ</b><span>未掘削の区画を外国の石油会社に開く。</span></li>
+          <li><b>ハマー</b><span>水力発電と肥料の自給を検討する。</span></li>
+        </ul><i class="fin" aria-hidden="true"><b></b></i></div>
+</div>
+</section>
+</div>
+<div class="sheet" id="sheetC">
+<section class="face face--front v2" id="face-p5" aria-label="5面">
+<div class="orn" aria-hidden="true"></div>
+<div class="runhead"><span>第5面</span><span class="name ar" lang="ar">ليالي شهرزاد</span><span>シャハラザードの夜　1947年8月　第1号</span></div>
+<div class="mosaic">
+<article class="blk lead" style="grid-area:1/1/5/9" data-read="herring"><div class="tagline"><span class="tag">官庁裏話</span></div><h2 class="hl-xl" style="font-size:50px">ラタキア桟橋の異臭騒ぎ</h2><p class="deck">北欧から届いた「一トンのおまけ」　見本の木箱ひとつで経済省の一階が空に</p><figure class="photo fill" style="--minph:310px"><span class="im"><img src="photos/p16.jpg" alt="縞模様の石の建物の中庭で、ハンカチで鼻を押さえて立つ職員たち" style="object-position:50% 62%"></span><figcaption>中庭へ逃げ出した経済省の職員たち。窓はすべて開け放たれた。</figcaption></figure><div class="tx c3" style="margin-top:7px"><p>国連の採決で分割案に反対票を投じてくれたスウェーデン王国から、北東部の小麦を運ぶための農業用トラック五十台を約十二万五千ドルで買い付ける話がまとまった。値段も手頃で結構な商談なのだが、いま経済省と税関の役人たちが青ざめているのは、トラックの方ではなく、先方が好意で「ついでにつけてくれた」一トンの缶詰のことである。</p><p>事の起こりは、本荷の船便より一足先に、見本として届いた小さな木箱だった。「シュールストレミング」という北欧伝統のニシンの塩漬け缶詰だと聞き、先週市場に出回ったポルトガル産のイワシ缶のようなものだろうと思った経済省の若い書記が、昼休みに給湯室で缶切りを当てた。缶が妙に丸く膨らんでいるのを不審がる者はいたが、止める者はいなかったという。</p><p>次の瞬間、書記の袖に黄色い汁が飛び散り、五分後にはその階の職員が全員、中庭へ逃げ出していた。隣の課の守衛はマルジェ広場の下水管が破裂したと思って水道局へ走り、中庭のいちじくの木の下で昼寝をしていた野良猫が二匹、塀を飛び越えて逃げたまま三日経っても戻ってこない。</p><p>ただちに北欧事情に詳しい通訳が呼ばれ、「地中海の暑さで荷が腐ってしまったらしい」と先方に問い合わせたところ、返ってきた答えは役人たちをさらに震え上がらせた。その缶詰は最初からそういう匂いの食べ物であり、本国の人間でも決して屋内で開けることはなく、しかもまったく同じ缶詰がいま本国で一トン分、トラック五十台と一緒に船へ積み込まれているというのである。</p><p>一トンといえばおおよそ二千缶である。トラックはカーミシュリーの農場に今すぐ必要だから契約を断るわけにもいかないが、ラタキア港の倉庫番たちは噂を聞きつけて今から受け取りを渋っている。省内では「国連で分割案に賛成した国々の公使を招く晩餐会の前菜に出してはどうか」という意見が出た一方、担当官の一人は三杯目のコーヒーをすすりながら「どうせ頼むならノルウェーに鮭の養殖でも習うんだった」とぼやいていたそうである。</p></div></article>
+<div class="blk " style="grid-area:1/9/3/13"><figure class="photo toon" data-read="toon2" data-slot="t2"><div class="toon-h"><span>風刺画</span><b>北欧からの贈り物</b></div><span class="im"><img src="photos/t2.jpg" alt="風刺画。桟橋に並ぶトラックと、悪臭を上げる缶詰の山"></span><figcaption>トラックは小麦を運ぶが、おまけの缶詰は誰が運ぶのか</figcaption></figure><i class="fin" aria-hidden="true"><b></b></i></div>
+<div class="blk " style="grid-area:3/9/4/13" data-read="classified3"><h4 class="mini-h"><span>案内広告</span></h4><ul class="cls"><li>譲ります。北欧産ニシンの缶詰、近く約二千缶。屋外で開けられる方に限ります。経済省倉庫係まで。</li><li>求む。中庭から逃げた猫二匹の行方をご存じの方。いちじくの木の下でお待ちします。経済省守衛室。</li><li>ベイルート港の荷役でお困りの輸入商の方へ。イスケンデルン経由の見積もりを承ります。アレッポ隊商宿内、回漕店。</li></ul><i class="fin" aria-hidden="true"><b></b></i></div>
+<div class="blk " style="grid-area:4/9/5/11" data-read="clocks"><h4 class="mini-h"><span>七時間の時差</span></h4>
+      <div class="clocks"><figure><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36" fill="none" stroke="currentColor" stroke-width="3"/><line x1="40" y1="7" x2="40" y2="13" stroke="currentColor" stroke-width="2.4" transform="rotate(0 40 40)"/><line x1="40" y1="7" x2="40" y2="10" stroke="currentColor" stroke-width="1.2" transform="rotate(30 40 40)"/><line x1="40" y1="7" x2="40" y2="10" stroke="currentColor" stroke-width="1.2" transform="rotate(60 40 40)"/><line x1="40" y1="7" x2="40" y2="13" stroke="currentColor" stroke-width="2.4" transform="rotate(90 40 40)"/><line x1="40" y1="7" x2="40" y2="10" stroke="currentColor" stroke-width="1.2" transform="rotate(120 40 40)"/><line x1="40" y1="7" x2="40" y2="10" stroke="currentColor" stroke-width="1.2" transform="rotate(150 40 40)"/><line x1="40" y1="7" x2="40" y2="13" stroke="currentColor" stroke-width="2.4" transform="rotate(180 40 40)"/><line x1="40" y1="7" x2="40" y2="10" stroke="currentColor" stroke-width="1.2" transform="rotate(210 40 40)"/><line x1="40" y1="7" x2="40" y2="10" stroke="currentColor" stroke-width="1.2" transform="rotate(240 40 40)"/><line x1="40" y1="7" x2="40" y2="13" stroke="currentColor" stroke-width="2.4" transform="rotate(270 40 40)"/><line x1="40" y1="7" x2="40" y2="10" stroke="currentColor" stroke-width="1.2" transform="rotate(300 40 40)"/><line x1="40" y1="7" x2="40" y2="10" stroke="currentColor" stroke-width="1.2" transform="rotate(330 40 40)"/><line x1="40" y1="40" x2="40" y2="21" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" transform="rotate(0 40 40)"/><line x1="40" y1="40" x2="40" y2="11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="40" cy="40" r="3" fill="currentColor"/></svg>ニューヨーク<small>正午</small></figure><figure><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36" fill="none" stroke="currentColor" stroke-width="3"/><line x1="40" y1="7" x2="40" y2="13" stroke="currentColor" stroke-width="2.4" transform="rotate(0 40 40)"/><line x1="40" y1="7" x2="40" y2="10" stroke="currentColor" stroke-width="1.2" transform="rotate(30 40 40)"/><line x1="40" y1="7" x2="40" y2="10" stroke="currentColor" stroke-width="1.2" transform="rotate(60 40 40)"/><line x1="40" y1="7" x2="40" y2="13" stroke="currentColor" stroke-width="2.4" transform="rotate(90 40 40)"/><line x1="40" y1="7" x2="40" y2="10" stroke="currentColor" stroke-width="1.2" transform="rotate(120 40 40)"/><line x1="40" y1="7" x2="40" y2="10" stroke="currentColor" stroke-width="1.2" transform="rotate(150 40 40)"/><line x1="40" y1="7" x2="40" y2="13" stroke="currentColor" stroke-width="2.4" transform="rotate(180 40 40)"/><line x1="40" y1="7" x2="40" y2="10" stroke="currentColor" stroke-width="1.2" transform="rotate(210 40 40)"/><line x1="40" y1="7" x2="40" y2="10" stroke="currentColor" stroke-width="1.2" transform="rotate(240 40 40)"/><line x1="40" y1="7" x2="40" y2="13" stroke="currentColor" stroke-width="2.4" transform="rotate(270 40 40)"/><line x1="40" y1="7" x2="40" y2="10" stroke="currentColor" stroke-width="1.2" transform="rotate(300 40 40)"/><line x1="40" y1="7" x2="40" y2="10" stroke="currentColor" stroke-width="1.2" transform="rotate(330 40 40)"/><line x1="40" y1="40" x2="40" y2="21" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" transform="rotate(210 40 40)"/><line x1="40" y1="40" x2="40" y2="11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="40" cy="40" r="3" fill="currentColor"/></svg>ダマスカス<small>午後七時</small></figure></div>
+      <p class="small">国連で昼の採決が始まるころ、ダマスカスは夕食どきである。夜の採決の結果は、こちらの夜明け前に届く。</p><i class="fin" aria-hidden="true"><b></b></i></div>
+<div class="blk " style="grid-area:4/11/5/13"><div class="ad grow" data-read="ad-pencil">
+        <b>文房具と製図用品</b>
+        <p>赤と青の色鉛筆、ただいま品切れです。次の入荷は来週の船便になります。塗り絵は在庫がございます。</p>
+        <small>サーリヒーエ通り　文房具店</small>
+      </div></div>
+<article class="blk " style="grid-area:5/1/8/8" data-read="yawa"><div class="tagline"><span class="tag tag--green">外交夜話</span></div><h3 class="loudhl">断りの手紙は上から読み、商談は下から読む</h3><div class="tx small c3"><p>国連の採決に先立って、外務省が世界各国へ送った協力要請に対する返書には、それぞれの国柄がじつによく表れていたらしい。なかでも書記官たちのあいだで「商人の鑑」として語り草になっているのが、オランダ王国から届いた一通である。</p><p>ダマスカス側は、オランダ領東インドに暮らす数千万のムスリム世論にも触れつつ、採決での棄権を丁重に求めた。これに対するハーグからの返書は、前半だけを読めば実に厳粛なものだった。アメリカ合衆国をはじめとする関係国との協議を踏まえ、わが国は分割案に賛成する方針を決めたので、残念ながらシリアの要請には応えられないと記されている。</p><p>ところが手紙はそこで終わらず、紙も改めぬまま後半で急に声の調子が変わる。シリア北東部の油田開発には強い関心があり、ロイヤル・ダッチ・シェルとの協議を進めたいので、開発権の条件と資料をさっそく送ってほしい、パレスチナ問題での意見の違いが両国の経済関係を妨げないよう願っている、と結ばれていたのである。これを読んだ老書記官は「イギリス人はお説教で石油を取りに来るが、オランダ人は断り状の余白で見積もりを頼んでくる。むしろ清々しい」と感心していたという。</p><p>その一方で、街のカフェの常連たちを一番困惑させたのは、分割案に賛成演説をぶったタイ王国である。ウマイヤ・モスク脇のカフェでは、老人たちが水たばこを回しながら「天地開闢このかた、シリア人とシャム人が喧嘩したことが一度でもあったか」と一晩考え込み、きっとバンコクの役人が地図を読み違えたのだろうという結論に落ち着いた。</p><p>もっと身近なところでは、トルコとの合意でイスケンデルン港のシリア貨物優遇が決まったという知らせが、発表その日のうちにアレッポの隊商宿を駆け巡った。この一年、ベイルート港の高い荷役料に泣かされてきたアレッポの輸入商たちは大喜びでピスタチオ菓子の大皿を注文していたが、オリエント・パレス・ホテルの二階に泊まっていたベイルートの回漕問屋の代理人は、ニュースを聞くやいなや二日早く宿を引き払った。帰り際に帳場で「ダマスカスはアラブの兄弟愛を忘れた」と憤慨していたそうだが、要するに五分（ごぶ）の仲介手数料が惜しかっただけである。</p></div><i class="fin" aria-hidden="true"><b></b></i></article>
+<article class="blk " style="grid-area:5/8/8/13" data-read="pencil"><div class="tagline"><span class="tag">マルジェ広場裏</span></div><h3 class="hl-l" style="font-size:27px">不眠の外務省と、消えた色鉛筆</h3><div class="tx c2"><p>ニューヨークとダマスカスには七時間の時差がある。国連の投票が続いた二日間、アンターキー外相の執務室と電信課の明かりは一度も消えなかった。</p><p>なにしろ相手にする方角が多すぎた。一つの部屋ではカイロやリヤド向けに送油管の通過料の打ち合わせを書き、隣の部屋ではテヘラン向けにダマスカス南郊のサイイダ・ザイナブ廟を訪れるイラン人巡礼者の保護について条文を練り、さらに奥の部屋ではストックホルムから届いたクローナ建てのトラック見積書をドルとシリア・ポンドに換算していた。パリに引き渡しを求める委任統治期の国境地図の目録を点検する者もいれば、ロンドンからの電報を訳す者もおり、給仕が運ぶコーヒーの盆だけが廊下を休まず往復していたという。</p><p>この二日間で省内から真っ先に底をついたのは、便箋でも電信紙でもなく、製図室の赤と青の色鉛筆だった。ニューヨークから電報が届くたびに、壁に貼った世界地図の上で、賛成に回りそうな国を赤、反対に回りそうな国を青で塗り分けていたのだが、態度を変える国が出るたびに新しい地図へ塗り直していたせいである。二日目の夜明け前、目を真っ赤にした若い事務官がサーリヒーエ通りの文房具屋の鎧戸を叩いて色鉛筆を二ダース買い占めたところ、寝ぼけた店主は小学校の図画の先生だと勘違いして、おまけに子ども向けの塗り絵を一冊つけてくれたそうである。</p></div><i class="fin" aria-hidden="true"><b></b></i></article>
+<article class="blk " style="grid-area:8/1/9/13" data-read="ensoku"><div class="side"><h3 class="hl-m" style="font-size:21px;flex:0 0 270px;align-self:flex-start">南の丘に現れた、妙に足並みのそろう「遠足隊」</h3><div class="body tx c3"><p>国連での採決を前に、パレスチナのガリラヤやネゲヴの荒れ地で、お揃いの運動着を着た若者たちが集団で長距離ハイキングをしているという噂が、国境を越えて伝わってきた。ユダヤ機関が進める青少年の体育・野外活動計画だそうだが、ダマスカスのカフェで話を聞いた旅人によると、ただのピクニックにしては隊列の整い方や歩幅が妙に揃っているらしい。水筒と地図をぶら下げて炎天下の丘を歩く姿を見た国境近くの村人は、「遠足にしては真剣すぎるし、かといって軍隊と呼ぶにはまだ少し青い。いったいどこまで歩くつもりなんだろうな」と首をひねっていたという。</p></div></div></article>
+</div>
+</section>
+<section class="face face--back v2" id="face-p6" aria-label="6面">
+<div class="orn" aria-hidden="true"></div>
+<div class="runhead"><span>第6面</span><span class="name ar" lang="ar">ليالي شهرزاد</span><span>シャハラザードの夜　1947年8月　第1号</span></div>
+<div class="mosaic">
+<article class="blk " style="grid-area:1/1/3/10" data-read="mosque"><h2 class="hl-xl" style="font-size:46px">モスクと市場のあいだ</h2><div class="side" style="margin-top:4px"><figure class="photo fill" style="flex:0 0 380px"><span class="im"><img src="photos/p11.jpg" alt="市場の店先で帳簿に書き込む老商人と、それをのぞき込む客たち" style="object-position:50% 50%"></span><figcaption>帳簿をつけるハミディーエ市場の商人。貸し借りは必ず書き留める。</figcaption></figure><div class="body tx c3"><p>カフェの客に「クルアーンでいちばん長い節は何の話か」と尋ねると、たいてい預言者の奇跡か最後の審判だろうと答える。実際には第2章282節、通称「負債の節」で、金の貸し借りの手続きを細かく定めた一節である。期限を決めて金を貸すときは、金額と期日を正確に書き留め、公平な書記に書かせ、証人を二人立てること。ただし市場の店先で品物と現金をその場でやり取りする商いなら、いちいち書かなくてもよいと続く。ハミディーエ市場の商人たちは、この一節だけはどの学者よりも忠実に守っているが、帳簿を閉じた途端にほかの節を忘れがちなのが難点である。</p><p>金の貸し借りについては聖典の教えをきっちり守るダマスカスの住人も、第49章12節となると急に耳が遠くなる。そこでは他人の秘密を詮索することや陰口が厳しく戒められており、陰口を叩くのは「死んだ兄弟の肉を食べるようなものだ」とまで書かれている。実は創刊号を出してから、編集部にこの一節を書き写した手紙が二通届いた。あらかじめ弁明しておくと、某省の幹部が夜中によその窓から顔を出した話は公共の記録であって、断じて陰口ではない。少なくとも、宗教裁判所の判事から呼び出し状が届くまではそういうことにしておく。</p><p>編集部宛ての当てこすりは読者からだけでなく、階下の印刷所からも届く。先週、植字工の親方が編集長の机の前の壁に、預言者の言行録（ハディース）の一節を墨で書いて貼りつけた。「労働者の汗が乾く前に、その賃金を払え」という有名な言葉である。支払い能力があるのに給金を遅らせるのは不正だという意味だが、八月のダマスカスでは夕方まで職人の汗が乾かない。おかげで本紙の会計係も、日没までは支払いを待ってもらえる理屈になっている。</p><p>働き方に関する預言者の言葉をもう一つ挙げておきたい。「たとえ世界の終わりが来ようとも、手にナツメヤシの苗木があるなら、立ち上がる前にそれを植えよ」という言行録である。明日どうなるか分からない時勢でも、大騒ぎして手を止めるなという教えだ。近ごろカフェや議会では、国連の採決がどう転ぶかで毎週この世の終わりが来るような演説が飛び交っているが、郊外のグータ農園に出れば、農夫たちはいつも通り黙って苗を植えている。預言者の言葉をよく知っているのは、どうやら議事堂の先生方より農夫の方らしい。</p></div></div></article>
+<article class="blk " style="grid-area:1/10/3/13" data-read="seso"><div class="tagline"><span class="tag">街角の世相</span></div><h3 class="hl-l" style="font-size:29px;margin-bottom:6px">カフェの「大実業家」と、妻の金の腕輪</h3><div class="tx"><p>ダマスカスのカフェで水たばこをふかしながら、「わしの新しい運送会社」「わしのジャズィーラの農場」と景気のいい話をぶつ男は多い。だが、その元手がどこから出たのかを少し辿ってみると、たいていは奥方の嫁入り道具の金の腕輪か、妻の実家から相続した畑の上がりに突き当たる。</p><p>イスラムの法では、結婚しても妻の財産はあくまで妻ひとりのものであり、夫が勝手に手をつけることはできない。生活費を稼ぐのは夫の務めと決まっている。ところが現実の商売となると、銀行の頭取に頭を下げるより、奥方に頭を下げて無利子で用立ててもらう方が手っ取り早い。カーミシュリーでトラクターを買い入れたある商人も、外では「わしの決断で機械化に踏み切った」と胸を張っているが、機械の購入契約書に並んでいたのは奥方の名前であり、月末になると帳簿を抱えて居間で奥方の機嫌をうかがっているという。</p><p>ハミディーエ市場の金細工師に話を聞くと、「店の景気がいいときは奥方が腕輪を買いに来る。景気が傾くと、今度はご主人が奥方に付き添われて同じ腕輪を売りに来る。誰が本当の社長かは、店の秤がいちばんよく知っている」と苦笑いしていた。</p></div><i class="fin" aria-hidden="true"><b></b></i></article>
+<div class="blk " style="grid-area:3/1/4/7"><figure class="photo toon" data-read="toon3" data-slot="t3"><div class="toon-h"><span>風刺画</span><b>本当の頭取</b></div><span class="im"><img src="photos/t3.jpg" alt="風刺画。カフェで大口をたたく紳士と、窓の向こうで金を数える奥方"></span><figcaption><i>「わしが銀行を動かすのだ」</i>ダマスカスで最も信用のある銀行は、たいてい自宅の奥の間にある</figcaption></figure><i class="fin" aria-hidden="true"><b></b></i></div>
+<div class="blk " style="grid-area:4/1/5/7" data-read="proverb"><h4 class="mini-h"><span>今日のことわざ</span></h4><p class="small"><span class="ar" lang="ar" style="font-size:19px;font-weight:700">القرد بعين أمّه غزال</span>　「猿も母親の目には羚羊（かもしか）に見える」。日本でいう親の欲目である。</p></div>
+<article class="blk " style="grid-area:3/7/5/13" data-read="academy"><h3 class="ctr" style="font-size:28px">学士院と屋上映画館</h3><div class="side"><div class="body tx mid c2"><p class="sub">電話を何と呼ぶか　アラビア語アカデミーの苦心</p><p>ウマイヤ・モスクのすぐ北側に、1919年に創設されたアラブ世界でいちばん古い言語院、アラビア語アカデミーの建物がある。静かな中庭の奥では、老学者たちが集まって、西洋から入ってくる新しい道具に正しいアラビア語の名前をつける仕事を続けている。たとえば電話には、古典語で「姿の見えない呼び声」を意味する「ハーティフ」という語を当てた。ラジオは「広めるもの」という意味の「ミズヤーア」で、カイロやダマスカスの学者たちのあいだでは、パンに肉を挟んだサンドイッチまで古典の語根を使って言い換えようと議論になったことがある。どれも苦心の作には違いないが、アカデミーの門を一歩出れば、通りの子どもも議員もみんな「テレフォン」で電話をかけ、「サンダウィッシュ」をかじっている。</p><p class="sub">銀幕のなかの見知らぬ「東洋」</p><p>アカデミーの老先生たちが「西洋の言葉に町が荒らされる」と嘆いている一方で、若い文化人たちが頭を抱えているのは、西洋の映画のなかに出てくるわれわれの姿である。夏の夜、ビルの屋上にある野外映画館へ行って、ダマスカスやバグダードを舞台にしたハリウッドの冒険映画を観てみるがいい。銀幕のなかの男たちは一人残らず頭に大きなターバンを巻いて反り返った刀を差し、宮殿の池のまわりでは薄絹の女たちが昼間から踊っていて、路面電車に乗る者もいなければ新聞を読む者もいない。先週、木の折り畳み椅子でこの映画を観ていたシリア大学の講師が、隣の友人に「俺たちは背広にネクタイを締めて座っているのに、アメリカ人はいつまで魔法の絨毯を探しているんだ」とぼやいていた。もっとも、その屋上席も夜半まで満員だったから、切符を売る商売にかけては向こうの方が一枚上手である。</p></div><figure class="photo fill" style="flex:0 0 230px"><span class="im"><img src="photos/p12.jpg" alt="夜の屋上で幕に映る映画を見る観客と、遠くの尖塔" style="object-position:50% 38%"></span><figcaption>夏の夜の屋上映画館。折り畳み椅子は夜半まで満席である。</figcaption></figure></div></article>
+</div>
+</section>
+</div>
+<div class="sheet" id="sheetD">
+<section class="face face--front v2" id="face-p7" aria-label="7面">
+<div class="orn" aria-hidden="true"></div>
+<div class="runhead"><span>第7面</span><span class="name ar" lang="ar">ليالي شهرزاد</span><span>シャハラザードの夜　1947年8月　第1号</span></div>
+<div class="mosaic">
+<article class="blk " style="grid-area:1/1/4/9" data-read="rumi"><div class="tagline"><span class="tag tag--green">ルーミーを読む</span></div><h2 class="hl-xl" style="font-size:46px">葦笛の寓話</h2><figure class="photo fill" style="--minph:365px"><span class="im"><img src="photos/p13.jpg" alt="中庭の敷物に座って葦笛を吹く老楽士" style="object-position:50% 20%"></span><figcaption>葦笛（ナーイ）を吹く楽士。</figcaption></figure><div class="tx small c4" style="margin-top:7px"><p>十三世紀の詩人ジャラールッディーン・ルーミーといえば、ペルシア語で詩を書きアナトリアのコニヤで暮らした人物として知られるが、若いころアレッポとダマスカスの学院に何年も留学していたことは案外知られていない。大著『精神的マスナヴィー』は、葦原から切り離された葦笛が故郷を恋うて鳴る有名な詩で幕を開け、そのあとにいくつもの寓話が続く。</p><p>そのなかに、暗い部屋に入れられた象の話がある。インドから来た象を見ようと人々が暗闇で手探りをするが、鼻を掴んだ男は「象とは水道管のようなものだ」と言い、耳を触った男は「うちわだ」と主張し、脚を抱えた男は「柱に違いない」と言い張って譲らない。もしめいめいが蝋燭を一本持っていれば、言葉の食い違いは消えただろうとルーミーは結んでいる。先週の議会の予算審議を傍聴したかぎりでは、あの議場には蝋燭を持っている者が一人もいなかったようである。</p><p>ここでは暗闇が争いの原因だったが、『マスナヴィー』の第2巻には、真っ昼間に言葉の違いだけで殴り合いになる男たちが出てくる。ペルシア人とアラブ人とトルコ人とギリシア人の四人が旅の途中で一枚の銀貨を手に入れ、何を買うかで口論になった。ペルシア人は「アングールを買う」と言い、アラブ人は「いや、イナブだ」と譲らず、トルコ人は「ウズムがいい」、ギリシア人は「イスタフィルにしろ」と叫んでつかみ合いになる。四つの言葉はどれも「ぶどう」の意味なのだが、互いの言葉を知らないせいで拳が飛ぶという話である。近ごろの国際会議には優秀な通訳がついているはずだが、それでも似たような騒ぎが起きているところを見ると、問題は言葉だけではなかったらしい。</p><p>では言葉をたくさん知っていれば賢いかというと、ルーミーはそうも言わない。第1巻に、自慢屋の文法学者が小舟に乗る話がある。学者は櫂を漕ぐ船頭に「お前はこれまでに文法を学んだことがあるか」と尋ねた。「いいえ」と答えると、学者は鼻で笑って「それは人生の半分を無駄にしたな」と言った。やがて風が強まり、舟が渦に巻かれて沈みかけると、今度は船頭が青ざめた学者に尋ねる。「旦那、泳ぎ方は習ったかね」「いや、知らん」「それならあんたの人生はまるごと無駄になったな。この舟はもう沈む」。目下、将校クラブで夜なべしてフランス語の動詞の活用を暗記している若い将校たちには、あまり聞かせない方がいい話である。</p></div></article>
+<article class="blk " style="grid-area:1/9/3/13" data-read="bedouin"><figure class="photo fill" style="--minph:230px"><span class="im"><img alt="黒い天幕の横に停まるトラックと、コーヒーを沸かす男" height="800" src="photos/p5.jpg" width="1200"/></span><figcaption>天幕の横に停まるトラック。水はいまやこれで運ばれる。</figcaption></figure><div style="margin-top:6px"><div class="tagline"><span class="tag tag--green">コラム</span></div></div><h3 class="hl-m" style="font-size:23px">ベドウィンの客になるときの作法</h3><div class="tx"><p>シリア砂漠の遊牧民ベドウィンは、黒い山羊の毛で織った天幕に暮らし、季節ごとに羊やらくだを連れて移動する。彼らの天幕を訪ねた客は、三日のあいだは訪ねてきた理由を聞かれずにもてなされ、主人の保護を受けるのが習わしである。カルダモンの入った苦いコーヒーは真鍮のポットから柄のない小さな杯に少しずつ注がれるので、もう十分なら杯を軽く振って返す。振らずに返すと、いつまでも注がれつづけるので注意されたい。もっとも近ごろは、らくだの代わりにアメリカ製のトラックで水を運ぶ族長も増えており、天幕の横に自動車が停まっている光景も珍しくなくなった。</p></div></article>
+<div class="blk " style="grid-area:3/9/4/13"><div class="it first" data-read="title-note"><h4 class="mini-h"><span>題字について</span></h4>
+      <p class="small">題字の <span class="ar" lang="ar" style="font-size:16px;font-weight:700">ليالي شهرزاد</span> は「シャハラザードの夜々」と読む。シャハラザードは、千と一夜のあいだ王に物語を語りつづけて命をつないだ語り手の名である。</p></div><div class="it " data-read="numerals"><h4 class="mini-h"><span>本紙の数字の読み方</span></h4>
+      <div class="digits" aria-label="アラビア語圏の数字と算用数字の対応">
+        <span><b class="ar" lang="ar">٠</b>0</span><span><b class="ar" lang="ar">١</b>1</span><span><b class="ar" lang="ar">٢</b>2</span><span><b class="ar" lang="ar">٣</b>3</span><span><b class="ar" lang="ar">٤</b>4</span><span><b class="ar" lang="ar">٥</b>5</span><span><b class="ar" lang="ar">٦</b>6</span><span><b class="ar" lang="ar">٧</b>7</span><span><b class="ar" lang="ar">٨</b>8</span><span><b class="ar" lang="ar">٩</b>9</span>
+      </div>
+      <p class="small">日付の <span class="ar" lang="ar" style="font-size:15px">١٩٤٧</span> は1947、定価の <span class="ar" lang="ar" style="font-size:15px">٥</span> は5である。アラビア語の文は右から左へ書くが、数字だけは左から右へ読む。</p></div><i class="fin" aria-hidden="true"><b></b></i></div>
+<article class="blk " style="grid-area:4/1/6/10" data-read="books"><h3 class="ctr" style="font-size:28px">サーリヒーエ通りの読書机</h3><div class="side"><figure class="photo fill" style="flex:0 0 300px"><span class="im"><img src="photos/p14.jpg" alt="書店の平台の前で本を立ち読みする二人の学生と、奥の店主" style="object-position:50% 45%"></span><figcaption>サーリヒーエ通りの洋書店。パリからの船便は週に一度届く。</figcaption></figure><div class="body row"><div class="cell" style="flex:1"><h4 class="bookhl">王朝は三代で滅びる<small>イブン・ハルドゥーン</small></h4><div class="tx small"><p>いまから五百五十年ほど前、ティムールの大軍がダマスカスを包囲したとき、城壁の上から縄で吊り下ろされて敵陣へ交渉に向かった学者がいる。名著『歴史序説』を書いたイブン・ハルドゥーンである。彼の本によれば、新しい王朝は砂漠の部族のような強い連帯感によって打ち立てられるが、都会に定住して贅沢を覚えると連帯がゆるみ、おおよそ三代、百二十年ほどで滅びるという。また、政府が自ら商売に手を出すと民間の商人が立ち行かなくなり、結局は税収まで減るとも書いている。カーミシュリーから出てきて自動車を三台まとめて買った小麦成金の一族はまだ一代目だから、この本に従うなら、心配すべきは孫の代ということになる。</p></div></div><div class="cell" style="flex:1"><h4 class="bookhl">東洋人か、地中海人か<small>ターハー・フサイン</small></h4><div class="tx small"><p>そのイブン・ハルドゥーンの社会哲学をテーマに、三十年前にパリのソルボンヌ大学で博士号を取ったのが、エジプトの盲目の文豪ターハー・フサインである。彼はのちに『エジプト文化の未来』という本を書き、アラブの知識人のあいだに大論争を巻き起こした。エジプトやシリアのように地中海に面した土地の文化は、インドや中国のような「東洋」ではなく、古くからギリシアやフランスと同じ「地中海文明」の仲間だという主張である。だからヨーロッパの学問や制度を取り入れても、よその真似にはならないと彼は言う。ダマスカスの民族主義者たちはこの議論を聞くとすぐに顔をしかめるが、そういう人にかぎってフランス仕立ての背広を着てパリの雑誌を脇に抱えているのは妙な話である。</p></div></div><div class="cell" style="flex:1"><h4 class="bookhl">封鎖された町の夏<small>カミュ『ペスト』</small></h4><div class="tx small"><p>同じ地中海の向こう岸から、今年の六月にパリで出たばかりの小説が船便でサーリヒーエ通りの洋書店に届いた。著者のアルベール・カミュは仏領アルジェリア生まれの若い作家で、題名は『ペスト』という。アルジェリアの港町オランに突然ペストが発生し、町の門が閉じられて外の世界と切り離される物語である。小説のなかには威勢のいい英雄は出てこない。混乱に乗じて闇取引で儲ける商人がおり、書類の形式ばかり気にする役人がおり、神の罰だと説教する神父がいて、ただ黙々と病人を診つづける医師がいる。シリア大学の学生たちはパリの流行を追うつもりで買っているようだが、国連の採決前にイワシの缶詰を買い占めた商人や、役所の窓口の顔を思い浮かべれば、ダマスカスの話として読んでもさほど違和感はない。</p></div></div></div></div></article>
+<div class="blk " style="grid-area:4/10/5/13"><div class="ad grow" style="flex:1" data-read="ad-books"><b>洋書店</b><p>パリ発行の新聞・雑誌、船便にて毎週入荷。仏語辞書の予約も承ります。</p><small>サーリヒーエ通り</small></div></div>
+<div class="blk " style="grid-area:5/10/6/13"><div class="ad grow ad--green ad--big grow" data-read="ad-radio">
+      <b>真空管ラジオ　月賦あり</b>
+      <p>ダマスカス放送もカイロの歌もよく入ります。マリー・ジュブラーンの生放送も、放送がありさえすればお聴きになれます。</p>
+      <small>マルジェ広場</small>
+    </div></div>
+</div>
+</section>
+<section class="face face--back v2" id="face-p8" aria-label="8面">
+<div class="orn" aria-hidden="true"></div>
+<div class="runhead"><span>第8面</span><span class="name ar" lang="ar">ليالي شهرزاد</span><span>シャハラザードの夜　1947年8月　第1号</span></div>
+<div class="mosaic">
+<article class="blk " style="grid-area:1/1/5/9" data-read="interview"><div class="tagline"><span class="tag">旅人に聞く</span></div><h3 class="hl-xl" style="font-size:44px">「フランス連合」とは何者か</h3><p class="deck">マダガスカルとインドシナに見る「責任の取り方」　イギリスとは違う？</p><figure class="photo fill" style="--minph:430px"><span class="im"><img src="photos/p7.jpg" alt="カフェの丸い卓で新聞を広げて読む旅人" style="object-position:58% 50%"></span><figcaption>カフェで仏字紙を広げるアルジェリア人の旅人。コーヒーは二杯目。</figcaption></figure><div class="tx c3 qa" style="margin-top:7px"><p>ウマイヤ・モスク近くのカフェで、アルジェリアからベイルート経由で来たという旅人と同席した。フランスの新聞もよく読んでいるというので、コーヒーを一杯おごって、シリア政府が準加盟している「フランス連合」について話を聞いた。</p><p class="q">――ちまたではスペインのような帝国主義が国際的に流行っている。フランスもそれに乗って、植民地を維持しようと躍起になっているように見えるが。</p><p>「一見するとそう見えるが、よく見ればそうでもない。たとえばマダガスカルでは、主権は完全にマダガスカルの手に戻った。フランスが政治に介入する兆しもないし、ただ独立のための支援を続けている。フランスはフランスで、植民地にした国々の責任を背負おうとしているんじゃないかと私は見ている」</p><p class="q">――インドシナでは共産主義者の蜂起もあったと聞くが。</p><p>「あれも大部分は植民地の打破が目的だったようだ。結局、フランスとの交渉によって独立したし、しかもただ独立させただけじゃない。隣のタイに対して領土の返還まで求めている。不思議じゃないか？ イギリスは独立させても領土問題には無頓着で、なんなら勝手にしろという始末だ。イギリスとフランスを比べると、そういう責任の取り方に違いがあるように思えてくるんだ」</p><p class="q">――いまもう一つ話題になっているユダヤとパレスチナの問題では、フランスはどう出るだろうか。</p><p>「確定とは言えないが、フランスは味方になってくれるさ。なんたってフランス連合の盟主であり、シリアと盟友なんだから」</p><p>横で話を聞いていたカフェの常連たちは、独立までの因縁もあってフランスを褒めるくだりでは半信半疑の顔をしていたが、イギリスの悪口のところだけは全員が深く頷いていた。</p></div></article>
+<article class="blk " style="grid-area:1/9/4/13" data-read="caliph"><figure class="photo fill" style="--minph:330px"><span class="im"><img style="object-position:60% 40%" alt="回廊と尖塔に囲まれたモスクの中庭" height="800" src="photos/p6.jpg" width="1200"/></span><figcaption>ダマスカスのウマイヤ・モスクの中庭。かつてカリフの都の中心だった。</figcaption></figure><div style="margin-top:6px"><div class="tagline"><span class="tag tag--green">コラム</span></div></div><h3 class="hl-l" style="font-size:28px">カリフとは何者か</h3><div class="tx"><p>カフェでよく耳にする「カリフ」という言葉を、あらためて説明しておきたい。カリフとは「後を継ぐ者」という意味で、預言者ムハンマドの亡きあと、信徒の共同体を率いる者の称号である。教えの中身を決める権限はなく、その点でキリスト教の法王とは違う。</p><p>ダマスカスの人間がこの言葉に弱いのは、ウマイヤ朝のカリフがこの町を都にしていたからである。その後、称号はバグダード、カイロ、イスタンブールと移り、1924年にトルコ共和国が廃止してからは空席のままになっている。同じ年にメッカのフサインがカリフを名乗ったが、広くは認められなかった。それから二十年あまり、誰がその席にふさわしいかという議論は、ダマスカスのカフェでいまも続いている。</p></div></article>
+<div class="blk " style="grid-area:4/9/5/13" data-read="classified"><h4 class="mini-h"><span>案内広告</span></h4>
+    <ul class="cls">
+      <li>貸間あり。旧市街、中庭にレモンの木と噴水、猫つき。</li>
+      <li>フランス語の辞書を求む。高価買入。将校クラブ気付。</li>
+      <li>アメリカ製の自動車二台を売りたし。未使用。馬の相談にも応ず。</li>
+      <li>運転手を求む。車は三台あり。給金ははずむ。オリエント・パレス・ホテル気付。</li>
+    </ul><i class="fin" aria-hidden="true"><b></b></i></div>
+<div class="blk " style="grid-area:5/1/6/5"><div class="it first" data-read="notice"><div class="notice">
+          <h3 class="hl-s">噂話を募集します</h3>
+          <p class="small">本紙は読者からの噂話を募集しています。近隣諸国からの持ち込みも歓迎します。編集部は旧市街の路地裏にあり、目印は片耳の欠けた虎猫です。</p>
+        </div></div><div class="row it"><div class="cell" style="flex:1" data-read="letters"><h4 class="mini-h"><span>読者の声</span></h4>
+      <p class="small">創刊号につき、投書はまだ一通も届いていません。第一号の投書を書くのは、あなたです。</p></div><div class="cell" style="flex:1" data-read="correction"><h4 class="mini-h"><span>訂正</span></h4>
+        <p class="small">創刊号につき、訂正はまだありません。次号にご期待ください。</p></div></div><div class="it " data-read="narghile"><h4 class="mini-h"><span>水たばこの作法</span></h4>
+      <p class="small">カフェでは一つの水たばこ（ナルギーレ）を仲間で回して吸う。吸い口を次の人に渡すときは、相手に向けず、管を折り返して渡すのが礼儀とされる。</p></div><i class="fin" aria-hidden="true"><b></b></i></div>
+<div class="blk " style="grid-area:5/5/6/7"><div class="it first" data-read="next"><h4 class="mini-h"><span>次号予告</span></h4>
+      <ul class="cls">
+        <li>マリー・ジュブラーンの喉、その後</li>
+        <li>バラーズィー議員の腰、その後</li>
+        <li>「監督官」、肉屋を視察</li>
+      </ul></div><div class="it " data-read="desk"><h4 class="mini-h"><span>編集部より</span></h4>
+      <p class="small">本紙は毎号、夜明け前に刷り上がります。配達の少年が猫に行く手をふさがれた日は、少し遅れます。</p></div><i class="fin" aria-hidden="true"><b></b></i></div>
+<div class="blk " style="grid-area:5/9/6/11"><div class="ad ad--inv ad--arch grow" style="flex:1" data-read="ad-cafe">
+      <span class="ad-ar" lang="ar" style="font-size:30px">مقهى الياسمين</span>
+      <b style="white-space:nowrap;font-size:14px;letter-spacing:0">カフェ・ヤースミーン</b>
+      <p>水たばことコーヒー。</p>
+      <p>毎晩、日没の礼拝のあとに語り部（ハカワーティー）が英雄アンタルの物語を読みます。</p>
+      <small>旧市街　ウマイヤ・モスク東門そば</small>
+    </div></div>
+<div class="blk " style="grid-area:5/11/6/13"><div class="ad grow ad--green grow" data-read="ad-french">
+          <b>フランス語<br>夜間個人教授</b>
+          <p>動詞の活用を三週間で。将校の方を歓迎します。お名前は決して外に漏らしません。</p>
+          <small>サーリヒーエ通り</small>
+        </div></div>
+<div class="blk center" style="grid-area:6/1/7/13" data-read="colophon"><div class="mid-box"><h4 class="mini-h"><span>結びの言葉</span></h4>
+      <p class="ar" lang="ar" style="font-size:20px;font-weight:700;line-height:1.6;text-align:center">وأدرك شهرزادَ الصباحُ فسكتت عن الكلام المباح</p>
+      <p class="small">「シャハラザードは夜が明けたのを知り、許された語りをやめた」。『千夜一夜物語』で一夜の話を結ぶ決まり文句である。本紙も、ここで今号の筆を置く。</p></div></div>
+<div class="blk " style="grid-area:5/7/6/9"><div class="ad grow" style="flex:1" data-read="ad-soap">
+      <span class="ad-ar" lang="ar">صابون الغار الحلبي</span>
+      <b>アレッポ月桂樹石鹸</b>
+      <p>オリーブ油と月桂樹の油だけで炊き、三年寝かせました。今年は倉庫に在庫がたっぷりございます。</p>
+      <small>アレッポ　石鹸市場（スーク・アッ＝サーブーン）内</small>
+    </div></div>
+</div>
+<div class="orn" aria-hidden="true" style="margin-top:8px"></div>
+<p class="colophon"><span class="note" style="font-size:10.8px;color:var(--ink-soft)">本紙は国家ロールプレイゲームの中の架空の新聞です。登場する政治家や歌手の一部は実在の人物ですが、記事と広告はすべて創作で、史実とは関係ありません。</span></p>
+</section>
+</div>
+</div>
+</main>
+</div>
+
+<style>
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;background:rgba(20,28,24,.94);color:var(--paper);font-family:var(--go);font-weight:700;font-size:13px;line-height:1.4}
+.turn{font:inherit;font-weight:900;letter-spacing:.06em;color:var(--ink);background:var(--paper);border:0;padding:.6em 1.1em;cursor:pointer;flex:none}
+.turn:hover{background:#fff}
+.turn:disabled{opacity:.35;cursor:default}
+.nav{display:flex;align-items:center;gap:10px;flex:none}
+.turn:focus-visible,.reader-close:focus-visible{outline:3px solid #9fd0b8;outline-offset:2px}
+.reader{position:fixed;inset:0;z-index:10;display:none;background:rgba(10,14,12,.82);padding:14px;overflow:auto}
+.reader.open{display:block}
+.reader-paper{max-width:600px;margin:0 auto 70px;background:var(--paper) var(--grain);padding:18px 18px 22px;font-size:17px;line-height:1.85;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.reader-close{position:sticky;top:0;float:right;font:inherit;font-family:var(--go);font-weight:900;font-size:14px;background:var(--ink);color:var(--paper);border:0;padding:.5em 1em;cursor:pointer;z-index:1}
+/* 拡大したときは、割り付けを解いて一段で読ませる */
+.reader-paper *{columns:auto!important;float:none!important;max-width:100%}
+.reader-paper [data-noread]{display:none!important}
+.reader-paper .row,.reader-paper .vwrap{display:block}
+.reader-paper .cell,.reader-paper .col{border:0!important;margin:0!important;padding:0!important}
+.reader-paper .it{border:0;padding:0}
+.reader-paper .it+.it{margin-top:.6em}
+.reader-paper h2,.reader-paper h3,.reader-paper .vhl{writing-mode:horizontal-tb!important;font-family:var(--jp)!important;font-weight:800!important;font-size:1.55rem!important;line-height:1.35!important;background:none!important;color:var(--ink)!important;border:0!important;padding:0!important;margin:.3em 0 .4em!important;text-align:left!important;letter-spacing:0!important;display:block!important}
+.reader-paper .kicker{font-size:1.35rem!important}
+.reader-paper .deck{font-size:1.02rem}
+.reader-paper .tx,.reader-paper .small,.reader-paper .tx p,.reader-paper li,.reader-paper p{font-size:1rem!important;line-height:1.85!important}
+.reader-paper .tx p+p{text-indent:0;margin-top:.6em}
+.reader-paper .tx p:first-child::first-letter{font-size:inherit;float:none;padding:0;font-weight:inherit}
+.reader-paper .photo{width:100%!important;margin:.5em 0!important}
+.reader-paper .photo img{height:auto!important}
+.reader-paper .photo figcaption{font-size:.82rem}
+.reader-paper .mini-h{font-size:1.1rem}
+.reader-paper .mini-h .ar,.reader-paper .tagline .ar{font-size:1.25rem!important}
+.reader-paper .ad{padding:18px 14px}
+.reader-paper .ad .ad-ar{font-size:2.2rem!important}
+.reader-paper .ad b{font-size:1.3rem!important}
+.reader-paper .ad small{font-size:.85rem}
+.reader-paper .quote{font-size:1.2rem}
+.reader-paper .idx li span:first-child::after{content:""}
+.reader-paper .strip{display:block;border:0}
+.reader-paper .strip .ar{display:block;font-size:1.6rem}
+.reader-paper .digits b{font-size:2rem}
+.reader-paper .digits span{font-size:.9rem}
+</style>
+<div class="bar" id="bar" hidden>
+  <span>記事や広告を押すと、拡大して読めます。</span>
+  <span class="nav"><button class="turn" type="button" id="prevBtn">前の面</button><b id="pageNo">1面 / 8</b><button class="turn" type="button" id="nextBtn">次の面</button></span>
+</div>
+<div class="reader" id="reader" role="dialog" aria-modal="true" aria-label="記事の拡大表示">
+  <div class="reader-paper" id="readerPaper">
+    <button class="reader-close" type="button" id="readerClose">閉じる</button>
+    <div id="readerBody"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var zoomer=document.getElementById('zoomer'), stage=document.getElementById('stage');
+  var sheets=['sheetA','sheetB','sheetC','sheetD'].map(function(id){ return document.getElementById(id); });
+  var faces=[1,2,3,4,5,6,7,8].map(function(n){ return document.getElementById('face-p'+n); });
+  var LAST=faces.length-1;
+  var bar=document.getElementById('bar'), prevBtn=document.getElementById('prevBtn'), nextBtn=document.getElementById('nextBtn'), pageNo=document.getElementById('pageNo');
+  var reader=document.getElementById('reader'), readerBody=document.getElementById('readerBody'), readerClose=document.getElementById('readerClose');
+  var scale=1, lastFocus=null, page=0;
+
+  // 紙は幅1296の固定。画面が狭ければ紙ごと縮める。画面の幅が広いときは、二面を左右に並べた見開きにする。
+  var spread=false, ready=false;
+  function fit(){
+    var w=document.documentElement.clientWidth, was=spread;
+    spread=(w>=1100 && !document.documentElement.hasAttribute('data-single'));
+    zoomer.classList.toggle('is-spread', spread); stage.classList.toggle('is-spread', spread);
+    scale=Math.min(1, w/(spread?2576:1296));
+    zoomer.style.zoom=scale;
+    if(ready && was!==spread){ show(); }
+  }
+  fit(); window.addEventListener('resize', fit);
+
+  // 文字だけのブロックに余りが出たら、行間を少し広げて埋める（広げるのは一割五分まで）。
+  function justify(){
+    document.querySelectorAll('.mosaic>.blk').forEach(function(k){
+      var fin=k.querySelector(':scope>.fin'); if(!fin){ return; }
+      k.style.removeProperty('--lh');
+      var h=fin.offsetHeight; if(h<8){ return; }
+      var T=0; k.querySelectorAll('.tx, p.small, ul.cls, ul.terms, ul.price, ul.seatkey').forEach(function(t){ if(t.classList.contains('tx')||!t.closest('.tx')){ T+=t.offsetHeight; } });
+      if(T<40){ return; }
+      k.style.setProperty('--lh', (1+Math.min(0.15,(h-3)/T)).toFixed(3));
+    });
+  }
+  justify(); if(document.fonts&&document.fonts.ready){ document.fonts.ready.then(function(){ justify(); }); }
+
+  stage.classList.add('is-3d'); bar.hidden=false;
+  // 紙は四枚重ね。それぞれ表と裏が一面ずつで、読み終えた紙は裏返してから脇へよける。
+  var hideT=null, lastSheet=0;
+  // 見開きのとき：めくった紙の枚数（0から4）で、左右に見える面が決まる。0枚なら1面だけ、4枚なら8面だけが見える。
+  function turnedCount(){ return Math.ceil(page/2); }
+  function showSpread(){
+    var t=turnedCount(), all=sheets.length;
+    clearTimeout(hideT);
+    sheets.forEach(function(s,i){ s.classList.remove('gone','away'); s.classList.toggle('turned', i<t); });
+    lastSheet=Math.floor(page/2);
+    faces.forEach(function(f,i){ var on=(i===2*t-1||i===2*t); f.inert=!on; f.setAttribute('aria-hidden', on?'false':'true'); });
+    // 1面だけ、8面だけのときは、その一面が画面の中央に来るように紙を半面ぶん寄せる。
+    stage.style.setProperty('--shift', t===0?'-640px':(t===all?'640px':'0px'));
+    pageNo.textContent=(t===0?'1':(t===all?String(faces.length):(2*t)+'・'+(2*t+1)))+'面 / '+faces.length;
+    prevBtn.disabled=(t===0); nextBtn.disabled=(t===all);
+  }
+  function show(){
+    if(spread){ showSpread(); return; }
+    var cur=Math.floor(page/2), from=lastSheet;
+    sheets.forEach(function(s,i){
+      s.classList.toggle('gone', !(i===cur||i===from));
+      s.classList.toggle('turned', page>=2*i+1);
+      s.classList.toggle('away', page>=2*i+2);
+    });
+    clearTimeout(hideT);
+    hideT=setTimeout(function(){ sheets.forEach(function(s,i){ s.classList.toggle('gone', i!==cur); }); }, 1150);
+    lastSheet=cur;
+    faces.forEach(function(f,i){ var on=(i===page); f.inert=!on; f.setAttribute('aria-hidden', on?'false':'true'); });
+    pageNo.textContent=(page+1)+'面 / '+faces.length;
+    prevBtn.disabled=(page===0); nextBtn.disabled=(page===LAST);
+  }
+  function go(d){
+    var n;
+    if(spread){ var t=Math.max(0, Math.min(sheets.length, turnedCount()+d)); n=(t===0?0:(t===sheets.length?LAST:2*t-1)); }
+    else{ n=Math.max(0, Math.min(LAST, page+d)); }
+    if(n===page){ return; }
+    window.scrollTo(0,0);
+    stage.style.perspectiveOrigin='50% '+Math.round(window.innerHeight/2/scale)+'px';
+    page=n; requestAnimationFrame(show);
+  }
+  prevBtn.addEventListener('click', function(){ go(-1); });
+  nextBtn.addEventListener('click', function(){ go(1); });
+  ready=true; show();
+
+  // 記事を押すと、同じ記事の部分（1面と2面に分かれたものも）をまとめて拡大する。
+  function openReader(key, from){
+    readerBody.textContent='';
+    document.querySelectorAll('[data-read="'+key+'"]').forEach(function(el){
+      var c=el.cloneNode(true);
+      c.removeAttribute('data-read'); c.removeAttribute('tabindex'); c.removeAttribute('role'); c.removeAttribute('style');
+      c.classList.remove('grow');
+      readerBody.appendChild(c);
+    });
+    lastFocus=from||null;
+    reader.classList.add('open'); reader.scrollTop=0; readerClose.focus();
+  }
+  function closeReader(){
+    reader.classList.remove('open');
+    if(lastFocus){ lastFocus.focus(); }
+  }
+  document.querySelectorAll('[data-read]').forEach(function(el){
+    el.setAttribute('tabindex','0'); el.setAttribute('role','button');
+    el.addEventListener('click', function(){ openReader(el.getAttribute('data-read'), el); });
+    el.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openReader(el.getAttribute('data-read'), el); } });
+  });
+  readerClose.addEventListener('click', closeReader);
+  reader.addEventListener('click', function(e){ if(e.target===reader){ closeReader(); } });
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Escape' && reader.classList.contains('open')){ closeReader(); return; }
+    if(reader.classList.contains('open')){ return; }
+    if(e.key==='ArrowRight'){ go(1); } else if(e.key==='ArrowLeft'){ go(-1); }
+  });
+})();
+</script>
+</body>
+</html>
