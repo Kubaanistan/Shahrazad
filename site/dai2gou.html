@@ -653,6 +653,17 @@ html,body{background:var(--desk)}
       c.classList.remove('grow');
       readerBody.appendChild(c);
     });
+    [].slice.call(readerBody.querySelectorAll('.tsuzuku, .kara')).forEach(function(t){ var o=t.closest('.obj'); if(o&&o.parentNode){ o.parentNode.removeChild(o); } });
+    var segs=[].slice.call(readerBody.querySelectorAll('.seg'));
+    for(var si=segs.length-1; si>0; si--){
+      var mae=segs[si-1].lastElementChild, ato=segs[si].firstElementChild;
+      if(!mae || !ato || !mae.classList.contains('split') || !ato.classList.contains('cont')){ continue; }
+      while(ato.firstChild){ mae.appendChild(ato.firstChild); }
+      mae.normalize();
+      if(!ato.classList.contains('split')){ mae.classList.remove('split'); }
+      segs[si].removeChild(ato);
+      if(!segs[si].firstElementChild && segs[si].parentNode){ segs[si].parentNode.removeChild(segs[si]); }
+    }
     lastFocus=from||null;
     reader.classList.add('open'); reader.scrollTop=0; readerClose.focus();
   }

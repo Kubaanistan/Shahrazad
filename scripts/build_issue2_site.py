@@ -119,6 +119,21 @@ rep("  var hideT=null, lastSheet=0;", """  var hideT=null, lastSheet=0;
 rep("    lastSheet=Math.floor(page/2);\n    faces.forEach(function(f,i){ var on=(i===2*t-1||i===2*t);", "    lastSheet=Math.floor(page/2);\n    setShown([2*t-1,2*t].filter(function(i){ return i>=0&&i<faces.length; }));\n    faces.forEach(function(f,i){ var on=(i===2*t-1||i===2*t);")
 rep("    lastSheet=cur;\n    faces.forEach(function(f,i){ var on=(i===page);", "    lastSheet=cur;\n    setShown([page]);\n    faces.forEach(function(f,i){ var on=(i===page);")
 rep("    if(ready && was!==spread){ show(); }", "    if(ready && was!==spread){ shown=null; show(); }")
+# 拡大表示では、段の切れ目で二つに分かれた段落を一つにつなぐ。面をまたぐ記事の「つづく」の札と、つづきの側の見出しの繰り返しは、拡大表示では出さない。
+rep("      readerBody.appendChild(c);\n    });\n", """      readerBody.appendChild(c);
+    });
+    [].slice.call(readerBody.querySelectorAll('.tsuzuku, .kara')).forEach(function(t){ var o=t.closest('.obj'); if(o&&o.parentNode){ o.parentNode.removeChild(o); } });
+    var segs=[].slice.call(readerBody.querySelectorAll('.seg'));
+    for(var si=segs.length-1; si>0; si--){
+      var mae=segs[si-1].lastElementChild, ato=segs[si].firstElementChild;
+      if(!mae || !ato || !mae.classList.contains('split') || !ato.classList.contains('cont')){ continue; }
+      while(ato.firstChild){ mae.appendChild(ato.firstChild); }
+      mae.normalize();
+      if(!ato.classList.contains('split')){ mae.classList.remove('split'); }
+      segs[si].removeChild(ato);
+      if(!segs[si].firstElementChild && segs[si].parentNode){ segs[si].parentNode.removeChild(segs[si]); }
+    }
+""")
 CJS = r"""<script>
 (function(){
   // 折込チラシ：面の上に載った紙。押すと大きく出て、表と裏を見られる。「よける」で面の上からどけられる。
